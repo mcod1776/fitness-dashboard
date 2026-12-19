@@ -1,0 +1,358 @@
+/* Compact dark dashboard. The previous dashboard remains available in the summary. */
+:root{--m8accent:#58e2bf;--m8back:#0c1516;--m8line:#2a383a;--m8panel:#1c2729;--m8quiet:#a9b9bc;--m8title:#f5faf9}
+body.onMeasures{--lime:var(--m8accent);--shade:var(--m8quiet);--rule:var(--m8line);--base:var(--m8back);--card:var(--m8panel)}
+body.min-h-screen.onMeasures{background:var(--m8back)!important}
+.onMeasures #mast{background:#0e191a;border-color:#233030}
+.onMeasures #mast .sq,.onMeasures .syncRow .sq{background:#192527;border-color:#2c393b}
+.onMeasures #mast #bottomNav .bn-item.on{background:#12332c;color:var(--m8accent)}
+.onMeasures #mast #bottomNav .bn-item:hover,.onMeasures #mast .sq:hover{background:#203432}
+.onMeasures #mast #askAI{border-color:#36544e;color:var(--m8accent);background:#17332f}
+.onMeasures #mast .mark5 svg{color:var(--m8accent)}
+.onMeasures #pageTop{margin-bottom:17px}
+.onMeasures #pageTop h1{letter-spacing:0;font-size:clamp(23px,2.1vw,30px)}
+.onMeasures #pageTop>div:first-child>span:not(:empty){display:inline-block;direction:ltr;font:600 13px/1.6 var(--type);color:#abbebf;margin:1px 0 0}
+.syncRow #sync5{width:auto;padding:9px 14px;gap:7px}
+.syncRow #sync5 span{font:600 15px/1.4 var(--type)}
+.onMeasures #pageTop .syncRow #sync5{background:var(--m8accent);color:#062c23;border:0;border-radius:11px}
+.onMeasures #pageTop .syncRow #sync5:hover{background:#85f2d3}
+#sync5[disabled]{opacity:.8}
+#stamp5{text-align:start}
+#metrics{width:100%;overflow:visible;display:block;color:var(--m8title);font:500 16px/1.6 var(--type);padding:0;border:0}
+#metrics button,#metrics a,#m8modal button{touch-action:manipulation}
+:is(#metrics,#m8modal) button:disabled{opacity:.32;cursor:default}
+#metrics :is(.m8groupHead,.m8calendar,.m8links,.m8filters,.m8mode,.m8foot,.m8search,.m8reading,.m8label,.m8when,.m8ticks,.m8mode>div,.m8label>span),.m8pairs,.m8top,.m8plot,.m8range,.m8event,.m8v,.m8source{display:flex;align-items:center}
+.m8toolbar,.m8groupHead,.m8label,.m8when,.m8mode,.m8event,.m8top{justify-content:space-between}
+.m8calendar,.m8links,.m8foot,.m8filters,.m8top,.m8event{gap:8px}
+.m8toolbar{border-top:1px solid var(--m8line);padding-top:14px}
+#metrics :is(.m8calendar button,.m8calendar label,.m8links>*,.m8filters button,.m8foot>*,#m8sources), #m8modal :is(.m8close,.m8fav),#metrics .m8mode button,.m8range button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font:600 14px/1.5 var(--type);border:0;color:#c4d3d4;min-height:37px;border-radius:10px;transition:background .15s,color .15s}
+#metrics :is(.m8calendar button,.m8close),#m8modal :is(.m8close,.m8fav){width:37px;background:#1b292b;border:1px solid #2b3a3d}
+#metrics .m8calendar .i6{width:17px}
+#metrics .m8calendar label{font-size:16px;position:relative;font-weight:600;cursor:pointer;padding:0 11px;min-width:150px;color:var(--m8title)}
+#metrics .m8calendar label .i6{color:var(--m8accent)}
+#metrics .m8calendar input{display:block;position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0;padding:0;min-width:0}
+#metrics .m8calendar input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#metrics .m8calendar label:focus-within{outline:2px solid var(--m8accent);border-radius:8px}
+#metrics .m8calendar #m8now{width:auto;padding:0 12px;color:var(--m8accent)}
+#metrics .m8calendar #m8now[hidden]{display:none}
+#metrics :is(.m8links>*,.m8foot>*,#m8sources){padding:4px 10px}
+#metrics :is(.m8links,.m8foot,#m8sources) .i6{width:17px;height:18px;color:var(--m8accent)}
+#metrics :is(.m8calendar button:not(:disabled),.m8links>*,.m8foot>*,#m8sources,.m8filters button):hover,#m8modal :is(.m8close,.m8fav):hover{background:#263938;color:var(--m8accent)}
+#m8day{display:block;direction:ltr;position:relative;width:100%;padding:21px 4px 12px;text-align:left}
+.m8rail{display:block;position:relative;height:7px;border-radius:10px;background:repeating-linear-gradient(90deg,#415052 0px 1.5px,transparent 1.5px calc(100% / 24)),#2c3a3c}
+.m8rail i{position:absolute;display:block;height:100%;background:var(--event);border-radius:10px;min-width:2px;opacity:.88}
+.m8rail b{position:absolute;top:50%;transform:translate(-50%,-50%);width:25px;height:25px;border-radius:50%;background:#1c292b;display:grid;place-items:center;box-shadow:0 0 0 2px var(--m8back)}
+.m8rail .i6{width:16px;height:16px}
+.m8ticks{position:relative;justify-content:space-between;padding-top:9px;color:#9fb2b4;font:500 12px/1.5 var(--type)}
+.m8ticks span:nth-child(2),.m8ticks span:nth-child(4){position:absolute;left:25%;transform:translateX(-50%)}
+.m8ticks span:nth-child(4){left:75%}
+#m8quick .mlogQuick button{background:#1c292b;border:1px solid #273637;border-radius:9px;font-size:14px;min-height:42px}
+#m8quick .mlogQuick button:hover{background:#284041}
+.m8overview{margin-top:23px}
+.m8groupHead{gap:14px}
+#metrics .m8groupHead h1{display:flex;align-items:center;gap:10px;font-size:20px;color:#f4fafa;font-weight:700}
+#m8count{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:25px;padding-inline:7px;border-radius:8px;font-size:14px;font-weight:700;color:var(--m8accent);background:#18372f}
+#metrics #m8sources{margin-inline-start:auto}
+.m8search{border:1px solid #344547;border-radius:10px;background:#142022;gap:8px;padding-inline:13px;color:#93abad}
+#metrics .m8search input{font:500 15px/1.5 var(--type);width:185px;min-width:0;min-height:39px;margin:0;padding:0;color:#eef8f9;border:none;background:none;outline:0;max-width:100%}
+#metrics .m8search input::placeholder{color:#a4b5b7}
+#metrics .m8search:focus-within{border-color:var(--m8accent)}
+.m8search .i6{width:17px}
+.m8filters{margin:14px 0 0;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:none;overscroll-behavior-inline:contain}
+.m8filters::-webkit-scrollbar{display:none}
+#metrics .m8filters button{border:1px solid var(--m8line);color:#c3d1d3;padding:6px 14px;border-radius:20px}
+#metrics .m8filters .i6{width:16px;height:17px;color:#f1c877}
+#metrics .m8filters button[aria-pressed=true]{background:#193e35;color:#71f0cd;border-color:#2e6959}
+.m8mode{margin:5px 0 12px;gap:8px;color:#9eb1b4;font:500 13px/1.5 var(--type)}
+#metrics .m8mode button{border:0;background:transparent;font-size:13px;border-radius:0;min-height:33px;color:var(--m8quiet)}
+#metrics .m8mode button[aria-pressed=true]{color:var(--m8accent)}
+#metrics .m8mode button[aria-pressed=true]:before{content:"";display:block;width:7px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#metrics .m8mode>div{gap:12px}
+#metrics .m8mode button+button:after{display:none}
+#m8cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#metrics .m8card{display:flex;flex-direction:column;gap:13px;min-width:0;position:relative;text-align:start;justify-content:space-between;min-height:153px;padding:16px 18px 14px;border:1px solid #293638;background:var(--m8panel);border-radius:15px;transition:border-color .17s,background .17s}
+#metrics .m8card:hover,#metrics .m8card:focus-visible{background:#212f31;border-color:var(--mc)}
+#metrics .m8card:active{background:#253638}
+.m8label,.m8reading,.m8col{width:100%;gap:6px;min-width:0}
+#metrics .m8label{font:600 16px/1.45 var(--type);color:#f0f4f5;gap:5px}
+.m8label>.i6{color:var(--mc);width:23px;height:23px}
+.m8label>span>.i6,.m8fav[aria-pressed=true] .i6{color:#ffcf65;fill:currentColor}
+.m8label>span>.i6{width:14px;height:14px;margin-inline-start:5px}
+.m8source{font:700 12px/1.4 var(--type);gap:5px;width:max-content;white-space:nowrap;letter-spacing:.12px}
+.s8g{color:#83d5ff}.s8w{color:#7ee7c2}.s8b{color:#79deef}.s8c{color:#bbccca}
+.m8source:before{content:"";width:8px;height:8px;background:currentColor}
+.s8g:before{clip-path:polygon(50% 0,100% 95%,0 95%)}
+.s8w:before{clip-path:polygon(0 0,28% 0,40% 60%,52% 17%,68% 17%,74% 60%,92% 0,100% 0,84% 100%,63% 100%,54% 63%,43% 100%,23% 100%);width:13px}
+.s8b:before{border-radius:50%;background:none;border:2px solid currentColor}
+.s8c:before{height:6px;background:none;border-block:2px solid currentColor}
+.m8reading{position:relative;align-items:stretch!important;gap:0}
+.m8col{display:flex;flex:1;flex-direction:column;gap:4px}
+.m8two .m8col+.m8col{border-inline-start:1px solid #344345;padding-inline-start:13px}
+.m8v{gap:6px;align-items:baseline;flex-wrap:wrap;font:500 12px/1.3 var(--type);color:#b4c3c5;min-width:0}
+#metrics .m8v bdi,#m8modal .m8v bdi{font:650 clamp(23px,2vw,29px)/1.24 var(--type);letter-spacing:-.7px;color:var(--m8title);font-variant-numeric:tabular-nums}
+#metrics .m8two .m8v bdi{font-size:clamp(20px,1.86vw,26px)}
+#metrics .m8when{font:500 12px/1.5 var(--type);color:#a7b7ba;gap:10px;justify-content:flex-start;margin-top:auto}
+#metrics .m8when bdi{font-size:13px;font-weight:600;direction:ltr;color:#cbd9d8}
+#m8cards .m8spark{width:33%;max-width:93px;margin-inline-start:auto;height:auto;align-self:center;overflow:visible;color:var(--mc)}
+.m8empty{grid-column:1/-1;padding:42px 10px;text-align:center;color:var(--m8quiet)}
+.m8empty button,.m8action{display:block;color:var(--m8accent);margin:12px auto}
+.m8foot{margin:24px 0;flex-wrap:wrap}
+.m8foot #m8up{margin-inline-start:auto;color:var(--m8accent)}
+#m8modal{font:500 16px/1.6 var(--type);padding:23px;border:1px solid #364848;border-radius:21px;background:#132022;color:var(--m8title);overflow:auto;overscroll-behavior:contain;max-height:min(90vh,90dvh);width:min(94vw,565px);margin:auto}
+#m8modal::backdrop{background:#020809c9;backdrop-filter:blur(4px)}
+#m8modal .m8top h2{font-weight:700;font-size:21px;margin:0;margin-inline-end:auto;display:block;color:var(--m8title)}
+#m8modal .m8top button{flex:none}
+#m8modal .m8device{padding-block:16px;border-bottom:1px solid #334244}
+#m8modal .m8device .m8source{font-size:16px}
+#m8modal .m8device small{color:#abbabc}
+#m8modal p{margin:12px 0;color:#c1cece;font-size:15px}
+#m8modal a{color:var(--m8accent)}
+.m8event{padding:13px 0;border-bottom:1px solid #334445}
+.m8event i{width:9px;height:9px;border-radius:50%}
+.m8event bdi{margin-inline-start:auto}
+.m8pairs{margin-top:20px;gap:10px}
+.m8pairs>div{flex:1;border:1px solid #324244;border-radius:13px;background:#1c2b2e;padding:13px;min-width:0}
+.m8pairs .m8v{margin:6px 0}
+.m8pairs .m8source{font-size:14px}
+#m8modal .m8pairs small{font-size:13px;color:var(--m8quiet)}
+.m8diff{font-size:14px;color:#93ebcf;margin-top:12px}
+.m8range{border-radius:12px;padding:4px;background:#0c1516}
+.m8range button{flex:1}
+.m8range button[aria-pressed=true]{background:#204339;color:var(--m8accent)}
+.m8span{color:#b8c8ca;text-align:center;margin-top:12px;font-size:13px}
+.m8plot{margin:10px 0;gap:10px}
+.m8plot>div{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;font-size:12px;color:var(--m8quiet);padding:2% 0}
+.m8plot svg{width:0;flex:1;overflow:visible}
+#m8history{max-height:245px;overflow:auto;margin-top:10px}
+#m8history table{width:100%;border-collapse:collapse;font:600 14px var(--type)}
+#m8history :is(th,td){padding:9px;text-align:center;border-bottom:1px solid #2a3b3d}
+#m8history th{position:sticky;top:0;background:#182729}
+#m8history .m8source{margin:auto}
+#m8history button{color:var(--m8accent)}
+#m8modal .m8explain{font-size:13px;color:var(--m8quiet);margin-bottom:0}
+@media(max-width:1100px){
+ #metrics .m8card{padding:14px;min-height:143px}
+ #m8cards{gap:10px}
+ #metrics .m8label{font-size:15px}
+ .m8two .m8col+.m8col{padding-inline-start:10px}
+ #metrics .m8filters button{padding:6px 11px}
+}
+@media(max-width:945px){
+ .onMeasures #mast #bottomNav{background:#0d1819fa;border-color:#233335}
+ .onMeasures #pageTop{margin-bottom:12px}
+ #metrics .m8card{min-height:140px}
+ #metrics .m8filters button{font-size:13px;padding-inline:10px}
+ #metrics .m8links{gap:1px}
+ #metrics .m8links>*{padding:4px 8px;font-size:13px}
+ #m8cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:780px) and (max-width:945px){
+ #m8cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #metrics .m8card{padding:12px}
+ #metrics .m8two .m8v span{display:none}
+ .m8two .m8col+.m8col{padding-inline-start:8px}
+ .m8two .m8v bdi{font-size:18px!important}
+}
+@media(max-width:710px){
+ #m8cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #metrics .m8toolbar{flex-direction:column;align-items:stretch;padding-top:7px}
+ #metrics .m8links{justify-content:space-between}
+ #metrics .m8calendar{justify-content:center}
+ #metrics .m8links>*{font-size:14px;padding:4px 7px}
+ #metrics .m8calendar label{flex:1}
+ #metrics .m8calendar button{border-color:transparent;background:none}
+ #metrics .m8calendar #m8now{width:auto}
+ #m8day{padding-top:16px;padding-bottom:8px}
+ .m8overview{margin-top:15px}
+ #metrics .m8groupHead{gap:6px}
+ #metrics .m8groupHead h1{font-size:18px;gap:6px}
+ #metrics #m8sources{font-size:13px;padding:4px 5px;gap:3px}
+ #metrics .m8search{width:40%;gap:6px;padding-inline:9px}
+ #metrics .m8search input{width:100%;font-size:14px}
+ #metrics .m8filters{margin-top:11px}
+ #m8quick .mlogQuick button{flex-direction:column;min-height:52px;min-width:0;padding:7px 2px;gap:4px;font-size:13px;flex:1 0 0}
+ #m8quick .mlogQuick{gap:6px}
+ #metrics .m8foot{gap:0}
+ #metrics .m8foot>*{padding:5px;font-size:13px}
+ .m8mode{margin:2px 0 8px}
+ #metrics .m8card{gap:9px;min-height:137px;padding:13px}
+ #metrics .m8label{font-size:14px}
+ .m8label>.i6{width:19px;height:19px}
+ .m8two .m8col+.m8col{padding-inline-start:9px}
+ #m8modal{padding:16px}
+ #m8modal .m8top h2{font-size:18px}
+ .m8pairs>div{padding:11px}
+ .syncRow #sync5{gap:5px;padding:8px 10px}
+ #pageTop .syncRow{gap:8px}
+ #pageTop .syncRow #sync5 span{font-size:14px}
+ .onMeasures #pageTop>div:first-child>span:not(:empty){font-size:12px;white-space:nowrap}
+ #metrics .m8two .m8v span{display:none}
+ #metrics .m8two .m8v bdi{font-size:19px}
+ #metrics .m8one .m8v{gap:4px}
+}
+@media(max-width:470px){
+ .onMeasures #pageTop .syncRow{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .onMeasures #pageTop .syncRow #sync5{min-height:35px;padding:7px 13px}
+ #pageTop #stamp5{display:flex;flex-direction:column}
+ .onMeasures #pageTop #stamp5{flex-direction:row;align-items:center;gap:5px;max-width:none;white-space:nowrap}
+ .onMeasures #pageTop #stamp5 :is(span,bdi){font-size:12px}
+ .onMeasures #pageTop #stamp5 span{font-size:0}
+ .onMeasures #pageTop #stamp5 span:before{content:'المصدر';font-size:12px}
+ html[data-fresh=unknown] .onMeasures #pageTop #stamp5 span:before{content:'محفوظ'}
+ #pageTop .syncRow #sync5 span{display:none}
+ .onMeasures #pageTop .syncRow #sync5 span{display:inline}
+ #metrics .m8card{padding:11px;min-height:139px;border-radius:12px}
+ #metrics .m8two .m8v bdi{font-size:clamp(17px,4.75vw,21px);letter-spacing:-.4px}
+ #m8cards{gap:8px}
+ #metrics .m8label{font-size:14px}
+ #metrics .m8links>*{gap:4px;font-size:13px;padding:4px 3px}
+ #metrics .m8filters{gap:6px}
+ .m8two .m8col+.m8col{padding-inline-start:6px}
+ #metrics .m8source{font-size:12px;gap:4px}
+ #metrics .m8reading{gap:2px}
+ #metrics .m8when{gap:5px}
+ #metrics .m8one .m8v bdi{font-size:21px}
+ #m8cards .m8spark{width:27%}
+ .m8mode{font-size:12px}
+ .m8two .m8source:before{display:none}
+}
+@media(max-width:370px){
+ #metrics .m8card{padding:9px;gap:6px;min-height:135px}
+ #metrics .m8links .i6,#metrics .m8search .i6,#metrics .m8foot .i6{display:none}
+ #metrics .m8label{font-size:13px}
+ #metrics .m8mode>div{gap:7px}
+ #metrics .m8mode button,#m8quick .mlogQuick button{font-size:12px}
+ #metrics #m8sources .i6{display:none}
+ #metrics .m8search{padding-inline:6px;width:38%}
+ #metrics .m8search input{font-size:13px}
+ .onMeasures #pageTop .syncRow #stamp5 span:before{display:none}
+ #metrics .m8one .m8v bdi{font-size:20px}
+ .m8pairs>div{padding:8px}
+ .m8label>.i6{width:17px;height:17px}
+}
+@media(max-width:315px){#m8cards{grid-template-columns:1fr}.m8groupHead{flex-wrap:wrap}#metrics .m8search{width:100%}}
+/* Keep the date and GitHub control in the first row even on the narrow cover screen. */
+.onMeasures #pageTop{display:none}
+.onMeasures main.lg{padding-top:16px}
+#metrics .m8toolbar{border:none;padding:0;gap:10px;display:grid;align-items:center;grid-template-columns:auto 1fr auto}
+#metrics .m8links{justify-content:center;gap:clamp(0px,1vw,16px)}
+#metrics .m8calendar label{font-size:18px;min-width:142px;padding-inline:6px}
+#metrics .syncRow #sync5{background:var(--m8accent);color:#062c23;border:0;border-radius:11px}
+#metrics .syncRow #sync5:hover{background:#85f2d3}
+#metrics .syncRow #sync5:disabled{opacity:.78}
+#metrics #stamp5{font-size:13px;color:#b0bfc0}
+#metrics #stamp5 bdi{font-weight:600;color:#e3eeee}
+#metrics .m8label>span{display:inline}
+#metrics .m8label small{font-weight:500;color:#aec0c1;font-size:12px;padding-inline-start:6px;white-space:nowrap;display:none}
+.m8overview{margin-top:18px}
+#metrics .m8groupHead h1{font-size:22px}
+#metrics .m8mode{margin-bottom:7px}
+#metrics .m8card{gap:9px;min-height:140px}
+#metrics .m8label{line-height:1.4}
+#metrics .m8groupHead h1>span{margin-inline-end:-5px}
+#metrics .m8filters{margin-top:10px;padding-bottom:1px}
+.m8search{flex-shrink:1;min-width:0}
+@media(max-width:975px){
+ #metrics .m8links{gap:0}
+ #metrics .m8links>*{padding:4px 6px;font-size:13px;gap:4px}
+ #metrics .m8calendar{gap:4px}
+ #metrics .m8calendar label{font-size:16px;min-width:auto}
+ #metrics .syncRow{gap:7px}
+ #metrics .syncRow #sync5{padding:8px 10px}
+ #metrics #stamp5 bdi{font-size:12px}
+ #metrics .m8card{padding:12px;min-height:132px}
+}
+@media(max-width:860px){
+ #metrics .m8toolbar{grid-template-columns:1fr auto;gap:4px}
+ #metrics .m8links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px}
+ #metrics .m8links>*{padding:3px;font-size:14px}
+ #metrics .m8calendar{justify-content:flex-start}
+ #metrics .m8calendar label{flex:none;min-width:0;padding:0 8px}
+ #metrics .m8calendar #m8now{padding:4px 7px}
+ #metrics .m8label small{display:inline-block}
+ #metrics .m8two .m8v span{display:none}
+ #m8day{padding-block:14px 8px}
+ #metrics .m8label{font-size:14px}
+ #metrics .m8groupHead h1{font-size:19px}
+}
+@media(min-width:861px) and (max-width:945px){
+ #metrics .m8label small{display:inline-block}
+ #metrics .m8calendar #m8now{padding:3px 6px}
+ #metrics .m8calendar .i6{display:none}
+ #metrics .m8calendar button .i6{display:inline-block}
+}
+@media(max-width:710px){
+ .onMeasures main.lg{padding-top:10px}
+ .m8overview{margin-top:13px}
+ #metrics .m8toolbar{gap:1px}
+ #metrics .m8calendar button{width:30px}
+ #metrics .m8calendar label{font-size:16px;padding-inline:3px}
+ #metrics .m8calendar label .i6{display:none}
+ #metrics .m8groupHead h1{font-size:17px;white-space:nowrap}
+ #metrics .m8groupHead h1>span{display:none}
+ #metrics .m8filters{margin-top:8px}
+ #metrics .m8mode{margin-bottom:6px}
+ #metrics .m8mode button{min-height:32px}
+ #metrics .m8card{padding:12px;min-height:126px}
+ #metrics .m8label>span{line-height:1.35}
+}
+@media(max-width:550px){
+ #metrics .syncRow{flex-direction:column-reverse;gap:3px;align-items:flex-end}
+ #metrics #stamp5{display:flex;white-space:nowrap;gap:5px;max-width:none;align-items:center}
+ #metrics #stamp5 span{font-size:0}
+ #metrics #stamp5 span:before{content:'تحديث';font-size:12px}
+ html[data-fresh=unknown] #metrics #stamp5 span:before{content:'محفوظ'}
+ #metrics .syncRow #sync5{padding:6px 13px;min-height:34px}
+ #metrics .syncRow #sync5 span{font-size:14px;line-height:1.3}
+ #metrics .m8links>*{font-size:13px}
+ #metrics .m8calendar{gap:1px}
+ #metrics .m8calendar button{width:26px}
+ #metrics .m8calendar label{font-size:15px;gap:0;white-space:normal}
+ #metrics .m8calendar #m8now{font-size:12px;padding:2px 5px;background:#183a33;min-height:30px}
+ #metrics .m8card{padding:10px 11px;min-height:126px}
+ #metrics .m8label small{font-size:12px}
+ #metrics .m8col{gap:3px}
+ #metrics .m8card{gap:9px}
+ #metrics .m8two .m8v bdi{font-size:clamp(17px,5.25vw,22px)}
+}
+@media(max-width:389px){
+ #metrics .m8calendar label{font-size:14px}
+ #metrics #stamp5 span:before{display:none}
+ #metrics .m8card{padding:9px;min-height:123px}
+ #metrics .m8label{font-size:14px}
+ #metrics .m8groupHead h1{font-size:16px}
+ #metrics .m8links>*{font-size:13px}
+ #metrics .m8label small{font-size:11.5px}
+}
+#metrics .m8calendar input{font-size:16px}
+#metrics #m8count{font-variant-numeric:tabular-nums}
+#metrics .m8filters button{flex:0 0 auto}
+#metrics .m8mode button{position:relative}
+#metrics .m8mode button[aria-pressed=true]{font-weight:700}
+@media(max-width:860px){
+ #metrics .m8toolbar .syncRow{grid-row:1;grid-column:2}
+ #metrics .m8toolbar .m8links{grid-column:span 2}
+ #metrics .m8toolbar .m8calendar{justify-content:start;gap:5px}
+}
+@media(max-width:550px){
+ #metrics .m8toolbar .m8calendar{gap:1px}
+ #metrics #stamp5 span:before{display:none}
+ #metrics #stamp5 span{width:0;overflow:hidden}
+ html[data-fresh=unknown] #metrics #stamp5 span{width:auto}
+ html[data-fresh=unknown] #metrics #stamp5 span:before{display:inline}
+ #metrics .syncRow{align-items:center}
+ #metrics .syncRow #sync5{padding:7px 12px}
+ #metrics .syncRow #sync5:disabled span{font-size:0}
+ #metrics .syncRow #sync5:disabled span:before{content:'تحديث';font-size:14px}
+ #metrics .m8calendar button{width:31px;min-height:42px}
+ #metrics .m8calendar label{min-height:42px}
+ #metrics .m8links>*{min-height:39px}
+ #metrics .m8filters button{min-height:38px}
+}
+@media(max-width:380px){
+ #metrics .m8toolbar .m8calendar{gap:0}
+ #metrics .m8calendar label{font-size:14px;padding-inline:1px}
+ #metrics .m8calendar #m8now{padding-inline:3px}
+ #metrics .m8calendar button{width:26px}
+ #metrics .m8card .m8label>span{line-height:1.32}
+ #metrics .m8two .m8col+.m8col{padding-inline-start:4px}
+}

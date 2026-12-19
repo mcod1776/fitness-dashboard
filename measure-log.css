@@ -1,0 +1,50 @@
+.mlogQuick,.mlogBox,#mlogDia,.mlogStatus{font-family:var(--type,Plex,Arial,sans-serif);font-size:16px;line-height:1.55;color:#edf5f4;min-width:0;max-width:100%}
+:is(.mlogQuick,.mlogBox,:where(#mlogDia)) button,.mlogStats span{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:40px;border-radius:10px;border:none;background:#263535;color:#eaf4f3;padding:7px 14px;font:600 14px/1.5 var(--type,Plex,sans-serif);white-space:nowrap;cursor:pointer;transition:background .16s}
+:is(.mlogQuick,.mlogBox,:where(#mlogDia)) button:hover{background:#314444}
+:is(.mlogQuick,.mlogBox,:where(#mlogDia)) :focus-visible{outline:2px solid #38d8b3;outline-offset:-2px}
+:is(.mlogQuick,.mlogBox,:where(#mlogDia)) svg{width:20px;height:20px;flex-shrink:0}
+.mlogQuick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;overscroll-behavior-x:contain}
+.mlogQuick::-webkit-scrollbar{display:none}
+.mlogQuick button{background:#1d2a2c;min-height:44px;flex:1 0 auto;padding:8px 12px}
+.mlogStatus:not(:empty){color:#71e8cd;padding:5px;font-size:14px}
+.mlogBar,.mlogEntry,.mlogStats,.mlogRecord,#mlogDia h2,#mlogDia .mlogConfirm{display:flex;gap:10px;align-items:center}
+.mlogBar,.mlogRecord{justify-content:space-between;flex-wrap:wrap}
+.mlogBox h3,#mlogDia h2{font-size:19px;font-weight:600;color:#f6fcfb;margin:0}
+.mlogBox .mlogAll,#mlogDia .mlogX{color:#50dbbb;background:transparent;padding-inline:6px}
+.mlogBox .mlogSummary{background:#1b2628;border-radius:16px;margin-top:8px;padding:16px;color:#b2c7c5;font-size:14px}
+.mlogBox p{font-size:16px;margin:18px 0;color:#d2e4e2}
+.mlogBox .mlogRange{display:flex;gap:4px}
+.mlogRange button{min-height:36px;padding:6px 14px}
+.mlogRange button[aria-pressed=true]{background:#235148;color:#85f1d6}
+.mlogStats{gap:8px;flex-wrap:wrap;margin-top:16px}
+.mlogStats span{background:transparent;color:#d7e6e4;cursor:default;padding:0 0 0 16px}
+.mlogStats b{color:#fff}
+.mlogEntry{color:#e6f0ef;gap:10px;min-width:0;align-items:flex-start;font-size:16px;padding:14px 0;overflow-wrap:anywhere}
+.mlogEntry svg{margin-top:3px}
+.mlogEntry>div{min-width:0;flex:auto}
+.mlogEntry>div>div{color:#ccdad9;margin-top:4px;white-space:pre-line;text-align:right}
+.mlogEntry time,.mlogBox time{font-size:13px;color:#afc3c3;display:inline-block}
+.mlogEntry time{margin-inline-end:8px}
+#mlogDia{border:1px solid #354749;border-radius:20px;background:#162123;margin:auto;padding:clamp(15px,4vw,24px);width:min(95vw,510px);max-height:90vh;max-height:90dvh;overscroll-behavior:contain;box-shadow:0 18px 90px #0008;color-scheme:dark}
+#mlogDia .mlogX{font-size:25px;line-height:1;width:40px}
+#mlogDia form{margin-block-start:12px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#mlogDia label,#mlogDia legend{font-size:15px;display:block;min-width:0;color:#e6f4f2}
+#mlogDia .mlogPair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+#mlogDia :is(input:not([type=radio]),textarea){display:block;min-width:0;width:100%;font:500 16px/1.5 var(--type,Plex,sans-serif);background:#0c1719;border-radius:10px;border:1px solid #38494b;color:#f4ffff;padding:10px;margin:5px 0 0;box-sizing:border-box;resize:vertical}
+#mlogDia input:is([type=date],[type=time]){padding:9px 6px;font-size:15px}
+#mlogDia .mlogSave{background:#38d8b3;color:#0b211d;min-height:46px;font-size:16px}
+#mlogDia .mlogSave:hover{background:#68e5ca}
+#mlogDia .mlogRemove,#mlogDia .mlogErr{color:#ff9ea9;background:transparent;padding:6px;font-size:14px}
+#mlogDia .mlogErr:empty{display:none}
+#mlogDia fieldset{border:none;min-width:0;padding:0}
+#mlogDia .mlogMood{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#mlogDia .mlogMood label{position:relative;flex:1 0 auto;cursor:pointer}
+#mlogDia .mlogMood input{width:100%;height:100%;inset:0;margin:0;position:absolute;opacity:0;cursor:pointer}
+#mlogDia .mlogMood span{display:block;padding:11px 8px;font-size:14px;background:#28393b;text-align:center;border-radius:10px}
+#mlogDia .mlogMood input:checked+span{color:#80fbdc;background:#205445}
+#mlogDia .mlogMood input:focus-visible+span{outline:2px solid #38d8b3}
+#mlogDia small,#mlogDia .mlogMuted{font-size:14px;color:#b2c7c5;line-height:1.6}
+#mlogDia .mlogRecord{border-top:1px solid #304042;gap:4px}
+#mlogDia .mlogRecord .mlogEntry{flex:1 0 190px;max-width:100%}
+@media(max-width:500px){.mlogQuick{gap:6px}.mlogQuick button{padding:8px 10px;gap:6px}.mlogBox .mlogSummary{padding:14px}.mlogBox time{font-size:12px}.mlogRange button{padding-inline:10px}}
+@media(max-width:360px){#mlogDia .mlogPair{grid-template-columns:minmax(0,1fr)}}
