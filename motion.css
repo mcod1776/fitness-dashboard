@@ -1,0 +1,227 @@
+/* Weekly comparison – device colours match the original metric cards. */
+#weeklyMotion{
+  --nw-g:#81d4ff; --nw-w:#67eabe; --nw-tint:#ff95ae;
+  --nw-pad:clamp(16px,2vw,25px);--nw-side:clamp(230px,25vw,306px);
+  display:grid;grid-template-columns:var(--nw-side) 1fr auto;
+  grid-template-areas:"menu menu play" "stats plot plot";align-items:center;
+  column-gap:24px;row-gap:14px;isolation:isolate;position:relative;
+  border-radius:22px;overflow:hidden;margin:15px 0 0;
+  padding:16px var(--nw-pad) 13px;border:1px solid #2a4545;
+  background:radial-gradient(ellipse 55% 140% at 98% 112%,#21564e55,transparent),
+    radial-gradient(ellipse 53% 110% at 20% 101%,#15556740,transparent),linear-gradient(116deg,#111f23,#102325);
+  box-shadow:inset 0 1px #ffffff05
+}
+#weeklyMotion [hidden],#weeklyMotion[hidden]{display:none!important}
+#weeklyMotion button{display:inline-flex;align-items:center;justify-content:center;font:600 14px/1.5 var(--type);border-radius:10px;gap:7px;white-space:nowrap;min-height:37px}
+#weeklyMotion button:focus-visible{outline:2px solid var(--m8accent);outline-offset:-2px}
+#weeklyMotion .i6{width:18px;height:18px}
+.nw-menu{grid-area:menu;display:flex;gap:6px;align-items:center}
+#weeklyMotion [data-track]{color:#bccfcf;padding:6px 14px;background:transparent;border:1px solid transparent}
+#weeklyMotion [data-track][aria-pressed=true]{background:#254144;border-color:#456064;color:white}
+#weeklyMotion [data-track][aria-pressed=true] .i6{color:var(--nw-tint)}
+.nw-action{grid-area:play;justify-self:end}
+#weeklyMotion .nw-play{color:#82f2d2;background:#183a36;padding:7px 15px;border:1px solid #326259}
+#weeklyMotion .nw-play .i6{width:16px;height:16px}
+.nw-play .i6 path[d^="M6 4"]{fill:currentColor}
+.nw-info{grid-area:stats;display:flex;flex-direction:column;align-self:stretch;justify-content:space-between;min-width:0;
+  padding:0 3px 0 clamp(16px,2vw,25px);border-inline-end:1px solid #ffffff18}
+.nw-line,.nw-stats{display:flex;align-items:center;gap:8px}
+.nw-line{justify-content:space-between;flex-wrap:wrap}
+.nw-line time{font:600 16px/1.45 var(--type);color:#e8f2f3}
+.nw-unit{color:#adc4c6;font-size:13px}
+.nw-stats{margin-block:8px 3px}
+.nw-stats>div{min-width:0;flex:1}
+#weeklyMotion .m8source{font-size:14px;line-height:1.5}
+.nw-stats .s8g{color:var(--nw-g)}.nw-stats .s8w{color:var(--nw-w)}
+.nw-stats bdi{display:block;overflow:hidden;white-space:nowrap;color:#f5fcff;font:700 clamp(28px,3vw,40px)/1.32 var(--type);letter-spacing:-1.15px;font-variant-numeric:tabular-nums}
+.nw-stats bdi span{display:inline-block}
+#weeklyMotion.nw-wide .nw-stats bdi{font-size:clamp(23px,2.55vw,34px)}
+#m8history tr[aria-current=date] td{background:#1e423e;color:#bafaea}
+#metrics .m8overview .m8filters{padding-block:4px;scroll-padding-inline:5px}
+#metrics .m8overview .m8filters button:focus-visible{outline-offset:-2px}
+@media(max-width:425px){
+  #weeklyMotion.nw-wide .nw-stats bdi{font-size:clamp(19px,5.8vw,23px)}
+}
+@media(max-width:360px){
+  #weeklyMotion .nw-line{column-gap:4px}
+}
+#weeklyMotion .nw-open{color:#8ddfce;align-self:flex-start;padding:1px 0;min-height:32px}
+.nw-trend{grid-area:plot;min-width:0;padding:0 0 0 1px}
+.nw-draw{height:clamp(104px,8.7vw,130px);position:relative;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;
+  margin-inline:calc(100% / 14);border-radius:5px;background:
+  repeating-linear-gradient(90deg,#c2f9ff10 0 1px,transparent 1px calc(100% / 6)),
+  repeating-linear-gradient(0deg,#c2f9ff0f 0 1px,transparent 1px 25%)}
+.nw-draw:before{content:"";position:absolute;inset:-4px -8.33%}
+.nw-lines{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;color:#b5cacc}
+.nw-lines svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nw-node,.nw-pointer>i:not(.nw-cursor){
+  position:absolute;display:block;border-radius:50%;width:8px;height:8px;border:2px solid currentColor;background:#142d33;
+  transform:translate(-50%,-50%);box-sizing:border-box
+}
+.nw-pointer{position:absolute;top:0;bottom:0;pointer-events:none}
+.nw-cursor{width:1px;position:absolute;inset-block:0;background:linear-gradient(0deg,#c5fff455,#edfffd8a 75%,transparent)}
+.nw-pointer>i.nw-g{color:var(--nw-g)}
+.nw-pointer>i.nw-w{color:var(--nw-w)}
+#weeklyMotion .nw-pointer>i:not(.nw-cursor){
+  width:12px;height:12px;border:2px solid #102427;background:currentColor;box-shadow:0 0 14px currentColor
+}
+.nw-pointer>i:not(.nw-cursor):after{content:"";position:absolute;inset:-3px;border:1px solid currentColor;border-radius:100%;opacity:.4}
+.nw-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:2px;text-align:center}
+#weeklyMotion [data-slot]{color:#a6bfc2;padding:2px 0;direction:ltr;position:relative;font:600 13px/1.5 var(--type);min-height:34px;font-variant-numeric:tabular-nums}
+#weeklyMotion [data-slot][aria-pressed=true]{color:#90ffe1}
+#weeklyMotion [data-slot][aria-pressed=true]:after{position:absolute;content:"";inset:auto 33% 1px;height:2px;background:#76edc9;border-radius:4px}
+#metrics .m8overview .m8filters button{border:1px solid #2b3e40;background:#101e20;min-height:37px;color:#bbcacd}
+#metrics .m8overview .m8filters button[aria-pressed=true]{background:#193b33;color:#7ef0d1;border-color:#326557}
+#metrics #m8cards .m8card{background:linear-gradient(112deg,color-mix(in srgb,var(--mc) 4%,transparent),transparent 48%),#192628;border-color:#293a3c}
+#metrics #m8cards .m8label>.i6{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--mc) 24%,transparent))}
+#metrics .m8v bdi{display:inline-block}
+body #nabdBar.on{top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px);width:fit-content;max-width:calc(100% - 26px);margin-inline:auto;box-shadow:0 6px 20px #0005}
+body.onMeasures #nabdBar.ok{color:#8fefd5;border-color:#356859;background:#14342f}
+@media(hover:hover){
+  #weeklyMotion button:is([data-track],[data-slot]):hover{color:white;background:#ffffff0c}
+  #weeklyMotion .nw-play:hover{background:#225448}
+  #weeklyMotion .nw-open:hover{color:#c3fff2}
+  #metrics #m8cards .m8card:hover,#metrics #m8cards .m8card:focus-visible{border-color:var(--mc)}
+}
+@media(max-width:945px){
+  body #nabdBar.on{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+  #weeklyMotion{column-gap:12px;row-gap:10px;--nw-side:218px}
+  #weeklyMotion [data-track]{padding-inline:10px}
+  .nw-info{padding-inline:0 14px}
+  .nw-line time{font-size:15px}
+  .nw-stats bdi{font-size:28px}
+}
+@media(max-width:720px){
+  #weeklyMotion{grid-template-areas:"menu menu" "stamp play" "stats detail" "plot plot";grid-template-columns:minmax(0,1fr) auto;
+    padding:9px 12px 7px;gap:9px 10px;border-radius:18px;margin-top:6px}
+  .nw-menu{gap:0;justify-content:space-between}
+  #weeklyMotion .nw-menu [data-track]{padding:4px 9px;font-size:14px;gap:4px}
+  .nw-info{display:contents}
+  .nw-line{grid-area:stamp;padding-inline-start:5px;align-self:end}
+  .nw-stats{grid-area:stats;padding-inline-start:5px;align-self:start}
+  #weeklyMotion .nw-stats{margin-top:-5px}
+  .nw-line{justify-content:flex-start;gap:6px}
+  .nw-line time{font-size:14px}
+  .nw-line .nw-unit{font-size:12px}
+  .nw-stats{margin:4px 0 0;gap:15px}
+  .nw-stats>div{flex:none;min-width:68px}
+  #weeklyMotion .nw-stats .m8source{font-size:13px}
+  .nw-stats bdi{font-size:28px}
+  .nw-draw{height:91px}
+  .nw-action{align-self:end;margin-bottom:-7px}
+  #weeklyMotion .nw-play{padding-inline:11px}
+  #weeklyMotion .nw-open{grid-area:detail;justify-self:center;align-self:end;font-size:13px;min-height:36px}
+  #weeklyMotion .nw-open .i6{display:none}
+  #weeklyMotion [data-slot]{font-size:12px}
+  #weeklyMotion .nw-menu .i6{width:16px;height:16px}
+}
+@media(max-width:465px){
+  #weeklyMotion{padding-inline:8px;column-gap:5px}
+  #weeklyMotion .nw-menu [data-track]{font-size:13px;padding-inline:7px}
+  #weeklyMotion .nw-menu .i6{display:none}
+  #weeklyMotion .nw-menu [aria-pressed=true] .i6{display:inline-block}
+  #weeklyMotion .nw-play{font-size:13px;padding-inline:8px;gap:4px}
+  .nw-node{width:6px;height:6px}
+}
+@media(max-width:371px){
+  #weeklyMotion{padding-inline:5px}
+  #weeklyMotion .nw-menu [data-track]{font-size:12px;padding-inline:4px}
+  #weeklyMotion .nw-menu [data-track] .i6{display:none}
+  #weeklyMotion .nw-play{padding-inline:6px}
+  #weeklyMotion .nw-open{font-size:12px}
+  .nw-stats{gap:6px}
+  .nw-stats bdi{font-size:24px}
+  #weeklyMotion [data-slot]{font-size:11px}
+}
+
+/* Keep motion locally scoped. Values, labels, and controls work without animation. */
+@keyframes nwRoll{from{opacity:.15;transform:translateY(68%) rotateX(-32deg)}to{opacity:1;transform:none}}
+@keyframes nwEnter{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes nwFill{from{stroke-dasharray:0 100}}
+@keyframes nwRise{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+@keyframes nwTrace{from{clip-path:inset(-20% 103% -20% -3%)}to{clip-path:inset(-20% -4% -20% -4%)}}
+@keyframes nwReveal{from{opacity:0}to{opacity:1}}
+@keyframes nwHalo{0%{transform:scale(.7);opacity:0}22%{opacity:.52}84%,100%{transform:scale(2.35);opacity:0}}
+@keyframes nwMark{0%,55%{stroke-dashoffset:112;opacity:0}56%{opacity:1}84%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes nwBeat{0%,36%,100%{transform:scale(1)}10%{transform:scale(1.18)}19%{transform:scale(.99)}26%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:no-preference){
+  :root{--nw-ease:cubic-bezier(.2,.75,.28,1)}
+  #weeklyMotion{animation:nwEnter .44s var(--nw-ease)}
+  #weeklyMotion button,#metrics :is(.m8links>*,.m8filters button,.m8calendar button),.mlogQuick button{
+    transition:background .2s,color .2s,border-color .2s,transform .18s var(--nw-ease)
+  }
+  #weeklyMotion button:active,#metrics :is(.m8links>*,.m8filters button,.m8calendar button):active,.mlogQuick button:active{transform:scale(.96)}
+  .nw-lines svg,.m8plot svg,.miniTrend,.trace6>svg,.bs-plot>svg,.spark6{
+    animation:nwTrace .84s cubic-bezier(.22,.55,.25,1) backwards
+  }
+  .nw-node{animation:nwReveal .32s var(--nw-ease) .48s backwards}
+  .nw-pointer{transition:left .36s var(--nw-ease);animation:nwReveal .38s ease .6s backwards}
+  .nw-draw:active .nw-pointer,.nw-draw:active .nw-pointer>i{transition-duration:.085s}
+  .nw-pointer>i{transition:top .36s var(--nw-ease)}
+  #weeklyMotion.nw-active .nw-pointer>i:not(.nw-cursor):after{animation:nwHalo 2.6s ease-out infinite}
+  .nw-stats bdi span{animation:nwRoll .38s var(--nw-ease) calc(var(--slot) * 28ms) backwards}
+  .nw-menu [aria-pressed=true] .i6,.m8fav[aria-pressed=true] .i6,#mast .bn-item.on .i6{animation:nwBeat 1.22s ease-out}
+  .nw-dates button[aria-pressed=true]:after{animation:nwEnter .22s var(--nw-ease)}
+  #metrics #m8cards .m8card{transition:transform .23s var(--nw-ease),border-color .2s,box-shadow .25s}
+  #metrics #m8cards .m8card:active{transform:scale(.975)}
+  #metrics .m8rail>i{transform-origin:left;animation:nwTrace .7s var(--nw-ease)}
+  #metrics .m8rail>b,.wl-stack b{animation:nwReveal .3s ease .36s backwards}
+  .todayRings circle[stroke-dasharray],.ng-track path[stroke-dasharray][stroke-linecap="round"]{animation:nwFill 1.05s var(--nw-ease) backwards}
+  .todayRings circle:nth-of-type(4){animation-delay:.10s}
+  .todayRings circle:nth-of-type(6){animation-delay:.20s}
+  .dateBars i:not(.off),.wl-stack{transform-origin:bottom;animation:nwRise .67s var(--nw-ease) backwards}
+  .dateBars i.neg{transform-origin:top}
+  .dateBars button:nth-child(2n) i,.wl-stack:nth-child(2n){animation-delay:55ms}
+  .dateBars button:nth-child(3n) i{animation-delay:95ms}
+  .ringKeys bdi,.ng-art strong,.lastNumber bdi,#m8modal .m8pairs bdi{display:inline-block;animation:nwRoll .52s var(--nw-ease) backwards}
+  #screen-today:not([hidden]) #hub>.heroGrid>article,#goalOverview>.ng-track,#screen-workouts #ledger,#screen-body #bodyOverview,#screen-progress #trend6,#screen-labs #lab-home{
+    animation:nwEnter .32s var(--nw-ease) backwards
+  }
+  #mast .mark5 svg{filter:drop-shadow(0 0 6px #61edc532)}
+  #mast .mark5 svg path:first-child{opacity:.55}
+  #mast .mark5 svg path+path{stroke-dasharray:112;animation:nwMark 4.8s ease-in-out -2.55s infinite}
+  body #nabdBar.on{animation:nwEnter .28s var(--nw-ease)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #metrics #m8cards .m8card:hover{transform:translateY(-3px);box-shadow:0 9px 18px #02080835}
+  #metrics #m8cards .m8card:hover .m8label>.i6{animation:nwBeat 1.5s ease-in-out}
+}
+@media(prefers-reduced-motion:reduce){
+  #starting6 path,#sync5:disabled svg,#nabdBar .sp,.readingLab .iconBox{animation:none!important}
+  #mast .mark5 svg path+path{display:none}
+}
+@media print{#weeklyMotion *{animation:none!important;transition:none!important}}
+
+/* Replay controls and data transitions */
+.screen .replay10:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;grid-column:1/-1;padding:12px 0 8px;min-width:0;--mint:var(--bs-accent,#79e8d1)}
+.screen .replay10 button{background:#162f35;border:1px solid #34545b;border-radius:24px;color:var(--mint);font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 16px;cursor:pointer}
+.screen .replay10.playing button{background:var(--mint);color:#081a21}
+.screen .replay10 span{font-size:13px;color:#d6e5ec;font-variant-numeric:tabular-nums}
+.screen .replay10 i{display:block;flex:1 0 100%;height:3px;border-radius:3px;background:linear-gradient(to left,var(--mint) var(--done),#263840 var(--done))}
+#goalOverview .replay10{justify-content:center}
+#goalOverview .ng-splits .lap10,#ledger .wl-bars button.now10{background:#1b4247;box-shadow:inset 0 0 0 1px #79e8d1;border-radius:10px}
+#ledger .now10 .wl-stack{filter:drop-shadow(0 0 5px #71e2d578)}
+#trends7 .pair10{display:grid;gap:4px;width:100%;grid-column:1/-1;margin:7px 0}
+.pair10 i{height:4px;border-radius:5px;background:#728498}
+.pair10 i+i{background:#70e7d0}
+@keyframes line10{from{scale:0 1}}
+@keyframes lift10{from{opacity:.2;translate:0 10px}}
+@keyframes scan10{0%{top:12%;opacity:0}18%,74%{opacity:1}100%{top:90%;opacity:0}}
+@keyframes mark10{from{left:0}}
+@media(prefers-reduced-motion:no-preference){
+ .pair10 i,.labProgressLine i{display:block;transform-origin:right;animation:line10 .75s var(--nw-ease) backwards}
+ .pair10 i+i{animation-delay:.15s}
+ .bs-plot svg,.trace6 svg,.miniTrend,.labRow polyline,.labGraph,.bs-map svg{animation:nwTrace 1s var(--nw-ease) backwards}
+ .bs-pin,.bs-cursor{transition:left .3s,top .3s}
+ .bs-chart:active :is(.bs-pin,.bs-cursor){transition:none}
+ .bs-reading,.dayRead6 .daily6,.ng-trial[open] .ng-splits,.wl-numbers,.wl-results,.labRow,.labDirLine,.bs-row,#trends7>div,.wl-row:nth-child(-n+8),.bs-map dl>div,.ng-card,.labDrop,#genomeLab .box6,.log7row,.replay10 span{animation:lift10 .44s var(--nw-ease) backwards}
+ :is(.bs-row,.wl-row:nth-child(-n+8),.ng-card,.labRow,#trends7>div):nth-child(3n+2){animation-delay:.07s}
+ :is(.bs-row,.wl-row:nth-child(-n+8),.ng-card,.labRow,#trends7>div):nth-child(3n){animation-delay:.14s}
+ .wl-bars button,.ng-splits>div,.bs-map svg *{transition:background .25s,box-shadow .25s,stroke .3s,fill .3s}
+ .now10 .wl-stack b,.lap10 strong,.ng-rates strong{display:inline-block;animation:nwRoll .34s ease backwards}
+ .labSheet{position:relative;overflow:hidden}
+ .labSheet:after{content:'';position:absolute;left:4%;width:92%;height:2px;background:#92ffe5;box-shadow:0 0 12px 3px #60efd277;animation:scan10 2.1s ease-in-out 2 both}
+ .labMeter i,.labIllustration i:after{animation:mark10 .95s var(--nw-ease) backwards}
+ .screen :is(.wl-row,.labActions button,.ng-presets button,.bs-tabs button,.seg6 button,.replay10 button,.goTile):active{scale:.97}
+}
+@media print{.replay10{display:none!important}}

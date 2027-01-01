@@ -1,0 +1,229 @@
+/* Midnight display. Shared elevations and a separate accent per reading. */
+:root{--sky11:#8bdcff;--rim11:#6386a943;--lift11:inset 0 1px 0 #d5efff0e,0 3px 0 #02091485,0 11px 26px #0002;--mint11:#71f3d2}
+body.min-h-screen,body.min-h-screen.onMeasures{background:radial-gradient(ellipse 70% 33rem at 84% -7rem,#17404485,transparent),radial-gradient(ellipse 54% 45rem at 12% 0,#172a436f,transparent),#070e16!important}
+body.min-h-screen.onMeasures{--m8back:#08131c;--m8panel:#142431;--m8quiet:#afc4d0;--m8line:#263d4c;--m8accent:#72eccd}
+body.min-h-screen #mast{background:linear-gradient(110deg,#121f2ddd,#0c1923ea 62%,#0c2025e6);border-color:#b2e9f01c;box-shadow:0 8px 30px #02070a29}
+body #mast .mark5 svg{filter:drop-shadow(0 1px 1px #04131c) drop-shadow(0 0 10px #5decd756)}
+body #mast #bottomNav .bn-item.on,body.onMeasures #mast #bottomNav .bn-item.on{
+ background:linear-gradient(155deg,color-mix(in srgb,var(--lime) 17%,#0d1f2d),color-mix(in srgb,var(--lime) 6%,#0d1f2d));
+ box-shadow:inset 0 1px 0 #d0fff627,0 0 0 1px color-mix(in srgb,var(--lime) 20%,transparent),0 4px 13px #0003}
+#mast .tool5 button,#metrics .syncRow #sync5,.screen .primary,.screen .btn6,#weeklyMotion .nw-play,.screen .replay10 button,body #m8quick .mlogQuick button{
+ box-shadow:inset 0 1px 0 #fff2,0 2px 0 #02091380,0 5px 10px #02091629}
+body #m8quick .mlogQuick button{background:linear-gradient(165deg,#1a2c39,#111f2c);border-color:#2a3b4a}
+#metrics .m8toolbar{margin-bottom:10px}
+body :is(.panel7,.lastRun,.box6,.labDrop,.wl-log,.wl-overview,.bs-panel,.ng-card,.labItem,.labRow,.m8card),body .screen :is(.card,.v4card,.panel),body #m8modal,body dialog[open] {box-shadow:var(--lift11)}
+body :is(.panel7,.box6),body .bscan .bs-panel,body .wl .wl-log,body #goalOverview .ng-card:not(.ng-top),body .screen :is(.card,.v4card,.panel){
+ background:radial-gradient(ellipse at var(--spot11,100% 0),#3f719516,transparent 68%),linear-gradient(155deg,#142130,#0f1925);border-color:var(--rim11)}
+body #metrics #m8cards .m8card{
+ background:radial-gradient(ellipse at var(--spot11,0 0),color-mix(in srgb,var(--mc) 9%,transparent),transparent 72%),linear-gradient(150deg,#162735,#101d28);border-color:#2b3f50}
+#metrics #m8cards .m8label>.i6{height:30px;width:30px;padding:5px;border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 21%,#0d2031),#13202d);box-shadow:inset 0 1px #fff2,0 0 0 1px #bcebff19,0 3px 6px #0003;filter:none}
+#metrics .m8filters button,#metrics .m8search{border-radius:11px}
+#metrics .m8overview .m8filters button{background:#11202d;border-color:#283b4c}
+#metrics .m8overview .m8filters button[aria-pressed=true]{background:#193a38}
+#metrics #pulse9{
+ --glow:#65efc8;
+ background:radial-gradient(ellipse 57% 122% at 78% -20%,color-mix(in srgb,var(--glow) 14%,transparent),transparent),radial-gradient(ellipse 52% 110% at 0 105%,#153f575c,transparent),linear-gradient(125deg,#112433,#0f1c2a 62%,#10212c);
+ border-color:color-mix(in srgb,var(--glow) 22%,#172836);box-shadow:inset 0 1px #f6ffff14,0 4px 0 #02081088,0 16px 30px #02081226;
+ padding:17px 2.1%;gap:3.2%;grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);border-radius:25px;min-height:0}
+#metrics .picks{gap:clamp(4px,.7vw,11px);align-items:stretch;min-width:0}
+#metrics .picks button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;line-height:1.55;padding:9px 2px 11px;background:linear-gradient(155deg,#e5ffff06,transparent);border:1px solid #d5f7ff0e;border-radius:19px}
+#metrics .picks button[aria-pressed=true]{background:radial-gradient(ellipse at var(--spot11,50% 40%),color-mix(in srgb,var(--ink) 13%,transparent),transparent 88%),linear-gradient(160deg,#ffffff05,#0000000e);border-color:color-mix(in srgb,var(--ink) 42%,transparent);box-shadow:inset 0 1px #f5ffff1f,inset 0 0 25px #ffffff03,0 4px 12px #060a1133}
+#metrics .picks small{color:#b4c5d0;font-size:12px;font-weight:500;margin-top:1px}
+#metrics .dial{display:grid;isolation:isolate;position:relative;width:min(96%,155px);max-width:none;margin:0 auto 5px;filter:drop-shadow(0 6px 5px #02091077);transition:transform .4s}
+.face11{width:100%;height:100%;grid-area:1/1;pointer-events:none;z-index:-1}
+#metrics .made11>svg{display:none}
+#metrics .dial bdi{font-size:clamp(20px,2.23vw,31px);letter-spacing:-.045em;line-height:1.1;font-family:Num,Plex,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 2px 4px #0008;direction:ltr;position:relative;top:-2%}
+#metrics .picks button[aria-pressed=true] bdi{color:color-mix(in srgb,var(--ink) 28%,white)}
+#metrics .trend9{padding:6px;position:relative}
+#metrics .trend9 header{height:auto;min-height:30px;gap:4px;flex-wrap:wrap;color:#adc8d4;font-weight:600;font-size:14px}
+#metrics .trend9 header>span{font-size:13px;white-space:nowrap}
+#metrics .trend9 header>span bdi:first-child{font-size:17px;color:#f3fcff}
+#metrics .trend9 strong{font-size:16px}
+#metrics .trend9 footer{padding:4px 0 0;margin:4px 0 0;color:#b0c7d1;font-size:13px;border:0}
+#metrics .history11{overflow:hidden;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;outline-offset:2px;border-radius:5px}
+#metrics .history11 svg{height:clamp(97px,9.3vw,137px);pointer-events:none}
+#metrics .trace9,.nw-lines svg path[stroke]{filter:drop-shadow(0 2px 3px #050e1777) drop-shadow(0 0 3px #77eed638)}
+#metrics #weeklyMotion{background:radial-gradient(ellipse 57% 140% at 97% 100%,#1c514b59,transparent),radial-gradient(ellipse 60% 140% at 6% 110%,#16456a66,transparent),linear-gradient(145deg,#122535,#0e1e2a);border-color:#284452;box-shadow:var(--lift11);border-radius:23px}
+#metrics #weeklyMotion [data-track][aria-pressed=true]{background:linear-gradient(145deg,#2b4551,#1c3542);box-shadow:inset 0 1px #fff1,0 3px 6px #050f1788;border-color:#3d5967}
+.nw-node{box-shadow:0 2px 2px #020912}
+.nw-stats bdi,.wl-numbers strong,.ng-target bdi,.bs-reading{font-variant-numeric:tabular-nums;text-shadow:0 3px 0 #0003}
+.nw-stats bdi{letter-spacing:-.045em}
+#metrics .nw-draw{background:repeating-linear-gradient(90deg,#b9eaff12 0 1px,transparent 1px calc(100% / 6)),repeating-linear-gradient(0deg,#b9eaff12 0 1px,transparent 1px 25%)}
+#metrics .nw-lines svg{filter:drop-shadow(0 6px 4px #0b141e69)}
+#metrics .nw-pointer>i:not(.nw-cursor){background:radial-gradient(circle at 36% 28%,white,currentColor 55%,#1a303b);width:14px;height:14px}
+body #hub .todayRings{filter:drop-shadow(0 1px #498594) drop-shadow(0 2px #183742) drop-shadow(0 4px #070e18) drop-shadow(0 7px 6px #0006);transform:perspective(430px) rotateX(19deg) rotateY(-11deg)}
+#hub .lastRun{box-shadow:inset 0 0 0 1px #c2f4ff26,0 6px 14px #0004}
+#hub .dateBars i:not(.off),.dateBars i:not(.off){box-shadow:inset 2px 2px 1px #ffffff45,inset -3px -3px #0002,2px 3px 3px #0004}
+#ledger .wl-overview{background:radial-gradient(ellipse 42% 115% at 92% -5%,#29544977,transparent),linear-gradient(140deg,#112531,#101b29);border-color:#294754}
+#ledger .wl-chart{padding:8px 6px 0}
+#ledger .wl-bars{--dx:clamp(4px,.73vw,10px)}
+#ledger .wl-tower{height:143px}
+#ledger .wl-tower i{position:relative;border-radius:1px;box-shadow:inset 1px 0 0 #fff4,inset -1px 0 #0002;background:linear-gradient(165deg,var(--wl-color),color-mix(in srgb,var(--wl-color) 55%,#102f42))}
+#ledger .wl-stack{width:45%;max-width:43px;box-shadow:0 5px 9px #0003}
+#ledger .wl-tower i:after,#ledger .wl-tower i:last-of-type:before{content:'';position:absolute;pointer-events:none}
+#ledger .wl-tower i:after{left:100%;top:0;height:100%;width:var(--dx);transform-origin:top left;transform:skewY(-29deg);background:linear-gradient(180deg,color-mix(in srgb,var(--wl-color) 67%,#081322),color-mix(in srgb,var(--wl-color) 28%,#07192a))}
+#ledger .wl-tower i:last-of-type:before{left:0;bottom:100%;width:100%;height:calc(var(--dx)*.554);transform-origin:bottom left;transform:skewX(-61deg);background:color-mix(in srgb,var(--wl-color) 50%,white)}
+#ledger .wl-tower b{bottom:calc(100% + 8px)}
+#ledger .wl-bars:before{background:repeating-linear-gradient(to top,#abdfff19 0 1px,transparent 1px 33.33%);border-bottom:1px solid #6c91af66}
+#ledger .wl-bars button{padding-top:28px}
+#ledger .wl-chart .wl-axis{padding-top:4px}
+body #trend6 #trends7>div{position:relative;isolation:isolate;overflow:hidden;gap:4px;padding:16px;background:radial-gradient(ellipse at var(--spot11,0% 70%),#163947,transparent 68%),#0b1724;border:1px solid #2a4052;box-shadow:inset 0 1px #ffffff08,0 4px 8px #03081230}
+body #trends7>div>strong{font-size:23px;grid-column:1;grid-row:2;align-self:center;max-width:100%}
+body #trends7>div>bdi{justify-self:end}
+#trends7 .compare11{grid-column:2;grid-row:2;justify-self:end;align-self:center;width:clamp(70px,7vw,90px);pointer-events:none;line-height:0}
+.duo11{width:100%;height:auto;filter:drop-shadow(0 5px 3px #010a1466)}
+#trends7 .pair10{gap:5px;margin:5px 0}
+#trends7 .pair10 i{height:5px;box-shadow:inset 0 1px #ffffff36,0 2px 0 #0004}
+/* Anatomical view and track. Dragging is horizontal so vertical scrolling is native. */
+body #goalOverview .ng-top{background:radial-gradient(ellipse 50% 87% at 22% 34%,#154451aa,transparent),linear-gradient(130deg,#0b1d2a,#112237);border-color:#274858}
+#goalOverview .ng-track{position:relative;max-width:510px;padding-top:13px}
+#goalOverview .ng-art.arenaReady>svg{position:absolute;inset:0;opacity:0;pointer-events:none}
+#goalOverview .ng-art .venue11{position:relative;inset:auto;width:100%;aspect-ratio:560/310;display:block}
+.venue11,.anatomy11,.genome11{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.venue11:active,.anatomy11:active,.genome11:active{cursor:grabbing}
+.venue11 canvas,.model11{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#goalOverview .arenaReady>div:first-of-type{z-index:1;pointer-events:none;line-height:1.3;padding-top:1%;text-shadow:0 2px 4px #04191e,0 0 12px #04191e}
+#goalOverview .arenaReady>div:first-of-type strong{font-size:clamp(1.55rem,2.45vw,2.15rem)}
+#goalOverview .view11,.spin11 button{
+ font:600 13px/1.4 var(--type);background:#122433;border:1px solid #345261;box-shadow:0 2px 4px #030a1355,inset 0 1px #fff1;color:#cbecf6;cursor:pointer;border-radius:14px;padding:7px 10px;min-height:36px}
+#goalOverview .view11{position:absolute;top:10px;right:0;z-index:2}
+#goalOverview .view11[aria-pressed=true],.spin11 button[aria-pressed=true]{background:#1b4246;border-color:#367373;color:#adfff0}
+#goalOverview .ng-track .replay10{padding-top:0}
+#goalOverview .ng-track .replay10 span:empty{display:none}
+#goalOverview .ng-track figcaption{margin-top:1px}
+#bodyOverview .bs-segments{background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--bs-accent) 8%,transparent),transparent 72%),linear-gradient(130deg,#122536,#0c1622)}
+#bodyOverview .formReady{aspect-ratio:320/296;width:min(100%,410px);isolation:isolate;margin-block:auto}
+.formReady>svg{position:absolute;visibility:hidden}
+.anatomy11{position:absolute;inset:0;overflow:hidden}
+.anatomy11:before{content:"";position:absolute;inset:0;background:linear-gradient(#b0ecff0d 1px,transparent 1px),linear-gradient(90deg,#b0ecff0d 1px,transparent 1px);background-size:23px 23px;mask-image:radial-gradient(ellipse at center,black,transparent 75%)}
+#bodyOverview .formReady dl>div{cursor:pointer;width:25%;z-index:1;padding:6px 1px;border-radius:12px;border:1px solid #9bd8ef22;background:linear-gradient(145deg,#203546dd,#0c1927ed);box-shadow:0 4px 7px #03081333;line-height:1.55;user-select:none}
+#bodyOverview .formReady dl>div:nth-child(3){left:auto;right:0;top:47%;transform:translateY(-50%)}
+#bodyOverview .formReady dl>div:nth-child(-n+2){top:23.6%}
+#bodyOverview .formReady.rear11 dl>div:is(:first-child,:nth-child(4)){left:auto;right:0}
+#bodyOverview .formReady.rear11 dl>div:is(:nth-child(2),:nth-child(5)){left:0;right:auto}
+#bodyOverview .formReady dl>[aria-pressed=true],#bodyOverview .formReady dl>div:focus-visible{border-color:var(--bs-accent);color:var(--bs-accent);outline:none;background:color-mix(in srgb,var(--bs-accent) 15%,#0c1927)}
+.spin11{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.spin11 span{flex:1 0 100%;font-size:13px;color:#bbcfdf;text-align:center}
+#lab-home .labDrop,.geneIntro11{background:radial-gradient(ellipse at 23% 55%,#1e4954,transparent 49%),linear-gradient(120deg,#102031,#122033);border-color:#324d59}
+#lab-home .labSample{perspective:750px}
+#lab-home .labSheet{transform:rotateY(23deg) rotateZ(-5deg) rotateX(7deg);background:linear-gradient(147deg,#375266,#122637);border-color:#6491a3;box-shadow:-1px 2px #243e4c,-3px 5px #152735,-5px 6px #3a5c6c,-10px 14px 30px #0005,inset 0 1px #fff3}
+#lab-home .sheetBack{transform:rotateY(23deg) rotateZ(10deg);background:linear-gradient(135deg,#30495b,#11202a)}
+.blood11{position:absolute;inset:-12% -19%;width:138%;height:124%;pointer-events:none}
+.geneIntro11{display:flow-root;overflow:hidden}
+.genome11{width:min(41%,410px);float:left;margin:0 5% 0 0;background:radial-gradient(ellipse,#2d515c80,transparent 70%)}
+.chain11{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 6px #01081788)}
+#mast #bottomNav .bn-item:active,#metrics .m8links>*:active,.spin11 button:active,#goalOverview .view11:active{transform:translateY(2px)}
+@media(max-width:1040px){
+ #metrics #pulse9{padding:14px 1.5%;gap:2%}
+ #metrics .picks button{font-size:14px}
+ #metrics .trend9 strong{font-size:14px}
+ #metrics .trend9 header>span bdi:first-child{font-size:15px}
+ #metrics .trend9 header{font-size:13px}
+ #metrics .dial bdi{font-size:2.3vw}
+}
+@media(max-width:945px){
+ body #mast #bottomNav{background:#0e1c29f7;border-top:1px solid #93c9e329}
+ #metrics .trend9 header>span{font-size:12px}
+ #goalOverview .arenaReady>div:first-of-type span{font-size:12px}
+ body #trend6 #trends7>div{padding:13px}
+}
+@media(max-width:760px){
+ #metrics #pulse9{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 10px 12px;border-radius:19px}
+ #metrics .picks{gap:6px}
+ #metrics .picks button{font-size:14px;border-radius:15px;padding:6px 0}
+ #metrics .dial{max-width:130px;margin-bottom:3px}
+ #metrics .dial bdi{font-size:clamp(17px,5.1vw,27px)}
+ #metrics .trend9{padding:3px 6px 0}
+ #metrics .history11 svg{height:82px}
+ #metrics .trend9 header>span{font-size:13px}
+ #metrics .trend9 footer{font-size:12px;line-height:1.4;margin-top:1px}
+ #ledger .wl-tower{height:106px}
+ #ledger .wl-chart{padding:0 3px}
+ #metrics #weeklyMotion{border-radius:18px}
+ #goalOverview .ng-art.arenaReady>div:first-of-type strong{font-size:25px}
+ #goalOverview .ng-track{max-width:412px;padding-top:8px}
+ #goalOverview .view11{top:0;font-size:12px;min-height:34px;padding:5px 8px}
+ .genome11{float:none;margin:0 auto;width:min(76%,290px)}
+ #bodyOverview .formReady{margin:12px auto 2px}
+ #metrics #m8cards .m8label>.i6{height:24px;width:24px;padding:3px;border-radius:8px}
+}
+@media(max-width:890px){
+ #bodyOverview .bs-grid{grid-template-columns:minmax(0,1fr)}
+ #bodyOverview .bs-segments{order:-1}
+ #bodyOverview .formReady{width:min(100%,368px)}
+}
+@media(max-width:759px){
+ body #trend6 #trends7>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 0}
+ #trend6 #trends7>div>span:first-child{grid-area:1/1/2/-1}
+ #trend6 #trends7>div>strong{grid-area:2/1/3/2;justify-self:start;font-size:19px}
+ #trend6 #trends7>div>bdi{grid-area:3/1/4/2;order:0;justify-self:start}
+ #trend6 #trends7 .compare11{grid-area:2/2/4/3;width:clamp(43px,12.5vw,68px)}
+ #trend6 #trends7 .pair10{grid-area:4/1/5/-1}
+ #trend6 #trends7>div>small{grid-area:5/1/6/-1}
+}
+@media(max-width:590px){
+ body #trend6 #trends7>div{padding:11px 10px;gap:3px}
+
+ body #trend6 #trends7>div>strong{margin-block:1px;font-size:19px;max-width:100%}
+ #trend6 #trends7>div>small{width:100%;line-height:1.6}
+ #trends7>div>bdi{font-size:16px}
+ #trend6 #trends7>div{padding-bottom:9px}
+ #goalOverview .ng-track{max-width:360px}
+ #goalOverview .arenaReady>div:first-of-type span{font-size:11px}
+}
+@media(max-width:440px){
+ #metrics #pulse9{padding:8px;gap:7px}
+ #metrics .picks{gap:4px}
+ #metrics .picks button{font-size:13px}
+ #metrics .history11 svg{height:68px}
+ #metrics .trend9 strong{font-size:14px}
+ #metrics .trend9 header{gap:2px}
+ #metrics .trend9 header>span{font-size:12px}
+ #metrics .trend9 header>span bdi:first-child{font-size:14px}
+ #metrics .dial bdi{font-size:4.9vw}
+ #metrics .picks small{font-size:12px}
+ #goalOverview .ng-track{padding-top:13px}
+ #goalOverview .view11{top:1px}
+ #ledger .wl-bars{--dx:4px}
+ #ledger .wl-tower{height:93px}
+ #bodyOverview .formReady dl>div{width:26%;padding:4px 1px}
+ #bodyOverview .formReady dl dt{font-size:12px}
+}
+@media(max-width:470px){
+ #trend6 #trends7>div>strong{grid-column:1/-1}
+ #trend6 #trends7 .compare11{grid-row:3;width:42px}
+ #trend6 #trends7>div>bdi{font-size:14px}
+}
+@media(max-width:369px){
+ #metrics .picks button{font-size:12px}
+ #metrics .trend9 strong{font-size:13px}
+ #metrics .dial bdi{font-size:4.7vw}
+ #bodyOverview .formReady dl dt{font-size:11px}
+ #goalOverview .ng-track{padding-top:20px}
+ #goalOverview .ng-art.arenaReady>div:first-of-type strong{font-size:21px}
+
+}
+@keyframes d11in{from{opacity:.15;transform:perspective(850px) rotateX(10deg) translateY(10px)}}
+@keyframes bars11{from{transform:scaleY(.08);opacity:.25}}
+@keyframes float11{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference){
+ .touch11{transform:perspective(720px) rotateX(var(--rx11)) rotateY(var(--ry11))!important;transition:transform .14s ease-out,border-color .28s}
+ #metrics .picks button[aria-pressed=true] .dial{transform:perspective(530px) rotateX(10deg) translateY(-2px)}
+ #metrics .picks button:hover .dial{transform:perspective(500px) rotateY(8deg) rotateX(8deg)}
+ .compare11{transform-origin:bottom;animation:bars11 .65s cubic-bezier(.23,.67,.21,1)}
+ #metrics .picks button,.ng-track .venue11,.anatomy11,.geneIntro11,.labDrop,#weeklyMotion,.wl-overview,.progress7{animation:d11in .45s ease-out backwards}
+ #lab-home .blood11{animation:float11 4.8s ease-in-out 2}
+ .bs-map dl>div,.spin11 button,.view11{transition:background .2s,color .2s,border-color .2s}
+}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within,body,html{scroll-behavior:auto!important}
+ body .screen *,body .screen *:before,body .screen *:after,#mast *{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}
+}
+@media print{.spin11,.view11{display:none!important}body *{animation:none!important;transition:none!important}}
+
+#metrics .dial:before{pointer-events:none}
+#metrics .history11:focus-visible,.anatomy11:focus-visible{outline:2px solid var(--sky11);outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference) and (pointer:coarse){
+ #metrics .picks button:active .dial{transform:perspective(360px) rotateX(17deg) scale(.96)}
+ #metrics #m8cards .m8card:active,#trends7>div:active,.goTile:active{transform:perspective(600px) rotateX(5deg);box-shadow:inset 0 3px 7px #02071166}
+}

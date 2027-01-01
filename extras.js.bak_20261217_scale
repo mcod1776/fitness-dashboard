@@ -1,0 +1,259 @@
+/* NABD extras (2026-12-15): (A) refresh without leaving the page, (B) copy-all-data-for-AI button.
+   No tokens/secrets in this file: the refresh button POSTs to a Cloudflare Worker (which holds the GitHub token as a secret) and stays on the page.
+   If the worker is unreachable, it falls back to opening the prefilled GitHub "new issue" form in a NEW tab. */
+(()=>{
+const RAW='https://raw.githubusercontent.com/mcod1776/fitness-dashboard/gh-pages/index.html';
+const REPO='mcod1776/fitness-dashboard', OWNER='mcod1776';
+const MK1='<scr'+'ipt>window.__FD=', MK2=';(function(){const of=window.fetch';
+const $=s=>document.querySelector(s);
+const FD=()=>window.__FD['data/dashboard.json'];
+const gen=()=>FD().generated;
+const t12=hm=>{if(!hm)return'';const [h,m]=hm.split(':').map(Number);return ((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'ص':'م')};
+const when=g=>g?(g.slice(8,10)+'/'+g.slice(5,7)+' '+t12(g.slice(11,16))):'—';
+const nowDubai=()=>{const d=new Date(Date.now()+4*3600e3).toISOString();return d.slice(0,10)+' '+t12(d.slice(11,16))};
+const css=document.createElement('style');
+css.textContent=
+'#copyAllAI{display:flex;align-items:center;gap:5px;flex:none;align-self:center;margin-left:8px;border:1px solid #c0fa5e;background:#1b2410;color:#c0fa5e;border-radius:12px;min-height:40px;padding:4px 8px;font-weight:600;font-size:12px;line-height:1.3;font-family:inherit;width:132px;text-align:start;cursor:pointer}'+
+'#copyAllAI:active{transform:scale(.97)}#copyAllAI svg{width:16px;height:16px;flex:none}#copyAllAI span{display:block}'+
+'@media(min-width:760px){#copyAllAI{width:auto;font-size:14px;padding:9px 16px}}'+
+'@media(max-width:430px){#mast .nb{gap:6px}#mast .tool5{gap:5px}#mast #askAI{white-space:nowrap;padding-inline:9px}}'+
+/* 2026-12-17: keep «آخر تحديث» + date/time on one line on phones (measures.css stacks them in a column) */
+'@media(max-width:470px){#pageTop #stamp5{flex-direction:row!important;align-items:baseline!important;gap:5px!important;white-space:nowrap!important}#pageTop #stamp5 bdi{white-space:nowrap!important}}'+
+'#copyAllAI .cpS{display:none}@media(max-width:759px){#copyAllAI{width:auto;min-height:39px;margin-left:0;padding:3px 7px;font-size:10.5px;line-height:1.25;border-radius:11px}#copyAllAI .cpL{display:none}#copyAllAI .cpS{display:block}#copyAllAI svg{width:14px;height:14px}}'+
+'#nabdBar{position:fixed;inset-inline:10px;top:8px;z-index:2000;display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#161b21;border:1px solid #323a43;color:#e8edf1;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 6px 24px #0008}'+
+'#nabdBar.on{display:flex}#nabdBar.ok{border-color:#c0fa5e;color:#c0fa5e}#nabdBar.bad{border-color:#ff8a80}'+
+'#nabdBar button{border:1px solid #c0fa5e;background:transparent;color:#c0fa5e;border-radius:8px;padding:3px 10px;font:inherit;cursor:pointer}'+
+'#nabdBar .sp{width:12px;height:12px;border:2px solid #c0fa5e;border-top-color:transparent;border-radius:50%;animation:nbspin 1s linear infinite;display:inline-block}@keyframes nbspin{to{transform:rotate(360deg)}}'+
+'#nabdToast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:2100;display:none;background:#c0fa5e;color:#11180a;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:0 6px 24px #0009;max-width:92vw;text-align:center}#nabdToast.on{display:block}';
+document.head.appendChild(css);
+const bar=document.createElement('div');bar.id='nabdBar';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');document.body.appendChild(bar);
+const toastEl=document.createElement('div');toastEl.id='nabdToast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
+let tt=0;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3500)};
+
+/* ================= A) refresh without leaving ================= */
+const issueUrl=()=>'https://github.com/'+REPO+'/issues/new?'+new URLSearchParams({title:'refresh',labels:'refresh',assignees:OWNER,body:'طلب تحديث البيانات الآن من لوحة نبض. اضغط Create / Submit فقط — سيُغلق تلقائياً بعد التحديث.'});
+const POLL_MS=15000, MAX_MS=5*60000;
+const WORKER='https://fitness-refresh.mcod1776.workers.dev/refresh';
+const API='https://api.github.com/repos/'+REPO+'/commits/gh-pages';
+let poll=null, lastSha=null;
+const setBar=(cls,html)=>{bar.className='on '+(cls||'');bar.innerHTML=html};
+/* raw.githubusercontent caches the branch URL for up to ~5 min (even with a query string), so the poll first asks the
+   GitHub API for the newest gh-pages commit sha (tiny, no token) and then reads index.html by that immutable sha. */
+const apiSha=async()=>{
+  try{const r=await fetch(API+'?cb='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.sha'},signal:AbortSignal.timeout(8000)});
+    if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{40}$/.test(t))return t}}catch{}
+  return null;
+};
+const parseGen=t=>{const i=t.indexOf(MK1);if(i<0)return null;const m=/"generated":"([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2})"/.exec(t.slice(i,i+400));return m?m[1]:null};
+const rawUrl=sha=>sha?'https://raw.githubusercontent.com/'+REPO+'/'+sha+'/index.html':RAW+'?cb='+Date.now()+Math.random().toString(36).slice(2,6);
+const fetchHead=async sha=>{ // first ~220 KB (bytes; Arabic = 2 bytes/char) hold dashboard.json "generated"; falls back to the full file
+  const u=rawUrl(sha);
+  try{const r=await fetch(u,{cache:'no-store',headers:{Range:'bytes=0-220000'},signal:AbortSignal.timeout(8000)});
+    if(r.status===200||r.status===206){const g=parseGen(await r.text());if(g)return g}}catch{}
+  const r=await fetch(u+(sha?'':'f'),{cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error('http '+r.status);const g=parseGen(await r.text());if(!g)throw Error('no generated');return g;
+};
+const fetchFull=async sha=>{
+  const r=await fetch(rawUrl(sha),{cache:'no-store',signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('http '+r.status);
+  const html=await r.text();const raw=html.split(MK1)[1].split(MK2)[0];const obj=JSON.parse(raw);const d=obj['data/dashboard.json'];
+  if(!d?.v4?.summary||!d.daily||!d.acts)throw Error('bad data');return {raw,obj};
+};
+const apply=async(why,sha)=>{
+  const {raw,obj}=await fetchFull(sha);
+  if(obj['data/dashboard.json'].generated<=gen())return false;
+  try{sessionStorage.setItem('nabd-recent',raw);sessionStorage.setItem('nabdReload','1');sessionStorage.setItem('nabd-updated',obj['data/dashboard.json'].generated)}catch{}
+  if(document.querySelector('dialog[open]')&&why!=='poll'){
+    setBar('ok','وصلت بيانات أحدث · '+when(obj['data/dashboard.json'].generated)+' <button id="nbApply">عرض التحديث</button>');
+    $('#nbApply').onclick=()=>location.reload();return true;
+  }
+  setBar('ok','تم التحديث · '+when(obj['data/dashboard.json'].generated)+' — جاري عرض البيانات الجديدة…');
+  setTimeout(()=>location.reload(),600);return true;
+};
+/* one check: returns true when newer data was found and applied */
+const checkNew=async(why)=>{
+  const sha=await apiSha();
+  if(sha){
+    if(sha===lastSha)return false;           // no new commit since last look
+    const g=await fetchHead(sha);
+    if(g>gen()){const ok=await apply(why,sha);if(ok)lastSha=sha;return ok}
+    lastSha=sha;return false;
+  }
+  const g=await fetchHead(null);              // API unavailable (rate limit/offline): branch URL, may lag up to ~5 min
+  return g>gen()?await apply(why,null):false;
+};
+const startPoll=(label)=>{ // label: in-page status text; undefined = old GitHub-tab flow
+  if(poll)return; const t0=Date.now(); poll={t0,label};
+  const tick=async()=>{
+    if(!poll)return;
+    const el=Math.round((Date.now()-poll.t0)/1000);
+    if(Date.now()-poll.t0>MAX_MS){const inpage=!!poll.label;poll=null;
+      if(inpage){setBar('bad','انتهت مهلة الانتظار (5 دقائق) وما وصل تحديث. <button id="nbRetry">حاول مرة ثانية</button>');$('#nbRetry').onclick=()=>doRefresh()}
+      else{setBar('bad','انتهت مهلة الانتظار (5 دقائق) وما وصل تحديث. تأكد إنك ضغطت <b>Create</b> في صفحة GitHub، أو حاول مرة ثانية. <button id="nbRetry">حاول مرة ثانية</button>');$('#nbRetry').onclick=()=>{window.open(issueUrl(),'_blank','noopener');startPoll()}}
+      return}
+    if(poll.label)setBar('','<span class="sp"></span><span>'+poll.label+' · <bdi>'+el+'</bdi> ث</span>');
+    else setBar('','<span class="sp"></span><span>جاري التحديث… اضغط <b>Create</b> في صفحة GitHub المفتوحة ثم ارجع هنا · <bdi>'+el+'</bdi> ث</span>');
+    try{if(await checkNew('poll')){poll=null;return}}catch{}
+    if(poll)poll.timer=setTimeout(tick,POLL_MS);
+  };
+  tick();
+};
+const openRefreshGithub=()=>{ // old flow / fallback. Inside the click gesture the new tab is allowed; after an await the browser may block it, so a link is shown too
+  let w=null;try{w=window.open(issueUrl(),'_blank','noopener')}catch{}
+  if(!w)setBar('bad','المتصفح منع فتح التبويب. <a href="'+issueUrl()+'" target="_blank" rel="noopener" style="color:#c0fa5e">افتح صفحة طلب التحديث</a>');
+  startPoll();
+};
+let refreshing=false;
+const doRefresh=async()=>{ // in-page refresh: ask the worker to create the "refresh" issue, then keep the existing poll
+  if(refreshing||poll)return; refreshing=true;
+  setBar('','<span class="sp"></span><span>جاري التحديث…</span>');
+  try{
+    const r=await fetch(WORKER,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(15000)});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||j.ok!==true)throw Error('worker '+r.status);
+    refreshing=false;
+    startPoll(j.status==='already_running'?'التحديث شغال، انتظر شوي':'جاري التحديث…');
+  }catch{
+    refreshing=false;                           // network error / worker down: old GitHub-tab flow
+    setBar('bad','تعذر التحديث من الصفحة، افتح صفحة GitHub واضغط <b>Create</b> · <a href="'+issueUrl()+'" target="_blank" rel="noopener" style="color:#c0fa5e">افتح صفحة طلب التحديث</a>');
+    let w=null;try{w=window.open(issueUrl(),'_blank','noopener')}catch{}
+    if(w)setBar('','<span class="sp"></span><span>جاري التحديث… اضغط <b>Create</b> في صفحة GitHub المفتوحة ثم ارجع هنا</span>');
+    startPoll();
+  }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#sync5,#refreshBtn');if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();doRefresh();
+},true);
+let lastChk=0;
+const focusCheck=async()=>{
+  if(document.visibilityState!=='visible'||poll||Date.now()-lastChk<20000)return;lastChk=Date.now();
+  try{await checkNew('focus')}catch{}
+};
+document.addEventListener('visibilitychange',focusCheck);window.addEventListener('focus',focusCheck);
+window.__nabdCheckNew=checkNew;
+try{const u=sessionStorage.getItem('nabd-updated');if(u){sessionStorage.removeItem('nabd-updated');setBar('ok','تم التحديث · '+when(u));setTimeout(()=>bar.classList.remove('on'),8000)}}catch{}
+
+/* ================= B) copy all data for AI ================= */
+const U=(v,u)=>v==null||v===''||(typeof v==='number'&&!Number.isFinite(v))?'غير متوفر':(u?v+' '+u:String(v));
+const mmss=s=>s==null?'غير متوفر':Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+const durS=s=>s==null?'غير متوفر':mmss(s)+' (mm:ss) = '+(s/60).toFixed(1)+' min';
+const paceM=p=>{if(p==null)return'غير متوفر';const s=Math.round(p*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' min/km'};
+const flat=(o,p,out)=>{
+  if(o==null||typeof o!=='object'){out.push(p+': '+(o==null?'غير متوفر':o));return}
+  if(Array.isArray(o)){
+    if(o.every(x=>x==null||typeof x!=='object')){out.push(p+': '+(o.length?o.map(x=>x==null?'غير متوفر':x).join(' | '):'(فارغ)'));return}
+    o.forEach((x,i)=>flat(x,p+'['+(i+1)+']',out));return}
+  const ks=Object.keys(o);if(!ks.length){out.push(p+': (فارغ)');return}
+  ks.forEach(k=>flat(o[k],p?p+'.'+k:k,out));
+};
+const F=(o,p)=>{const out=[];flat(o,p,out);return out};
+window.nabdExportText=()=>{
+  const d=FD(),v=d.v4||{},L=[],H=t=>{L.push('');L.push('='.repeat(60));L.push(t);L.push('='.repeat(60))};
+  L.push('# بيانات محمد المهيري الكاملة من لوحة «نبض» — للتحليل بالذكاء الاصطناعي');
+  L.push('هذا تصدير نصي كامل لكل البيانات المتاحة (Garmin + WHOOP + Withings Body Scan عبر Guava Health + اختبارات يدوية). اقرأه كله ثم حلّله.');
+  L.push('قواعد: (1) لا تخترع أي رقم ناقص — «غير متوفر» تعني لا توجد بيانات (وليست صفراً). (2) فرّق بين المقاس والتقديري والمحسوب (VO2 Max وEndurance Score وتقدير الدهون/العضل من الميزان = تقديرات). (3) لا تشخيص طبي؛ القرار للطبيب والمدرب. (4) كل سطر فيه التاريخ والمصدر والوحدة. (5) كل الأوقات بتوقيت دبي (UTC+4) بنظام 12 ساعة (ص/م).');
+  L.push('وقت تحديث البيانات: '+d.generated+' (دبي) = '+when(d.generated)+' · وقت هذا التصدير: '+nowDubai()+' (دبي) · اليوم المرجعي: '+d.today);
+  L.push('المطلوب منك: لخّص حالتي الحالية بأرقام، اذكر ما هو غير متوفر، ثم قدّم توصيات تدريب ومتابعة مبنية على هذه الأرقام فقط.');
+
+  const s=v.summary;
+  if(s){H('1) الملخص التنفيذي (Garmin + WHOOP، محسوب آلياً) — التاريخ: '+(s.date||'')+' · الإنشاء: '+(s.generated||''));
+    const r=s.readiness||{};
+    L.push('الجاهزية: '+(r.label||'')+' (الأساس: '+(r.base_label||'')+')');
+    (r.steps||[]).forEach(x=>L.push('- سبب التعديل: '+x));
+    L.push('خطة اليوم: '+U(r.plan_today)+' · يوم جري مسموح: '+(r.run_day_ok==null?'غير متوفر':r.run_day_ok?'نعم':'لا'));
+    (r.numbers||[]).forEach(n=>L.push('- '+n.name+': '+U(n.value,n.unit)+' | التاريخ: '+n.date+' | المصدر: '+n.source+' | الحالة: '+(n.status||'—')+(n.today?'':' (ليست قراءة اليوم)')));
+    (r.red_sessions||[]).forEach(x=>L.push('- حصة حمراء: '+x.date+' '+t12(x.time)+' | أعلى نبض: '+U(x.max_hr,'bpm')+' | المصدر: Garmin'+(x.severe?' | شديدة':'')));
+    const pr=s.progress||{};L.push('التقدّم: '+(pr.label||'')+' · '+(pr.desc||''));
+    for(const [k,t] of [['improved','تحسّن'],['worse','تراجع'],['stable','ثابت']])(pr[k]||[]).forEach(x=>L.push('- '+t+': '+x.name+' | قبل '+U(x.a,x.unit)+' → بعد '+U(x.b,x.unit)+' ('+(x.pct>0?'+':'')+x.pct+'%) | '+x.source+' | '+x.type));
+    (s.notes||[]).forEach(n=>L.push('- ملاحظة ['+n.level+']: '+n.text));
+    L.push('الخطوة التالية: '+U(s.next_step));L.push('تنبيه: '+U(s.disclaimer));
+  }
+  if(d.ai&&d.ai.sentences){H('2) تحليل آلي بقواعد ثابتة ('+(d.ai.engine_ar||'')+')');d.ai.sentences.forEach(x=>L.push('- '+x))}
+
+  H('3) أحدث القراءات اليومية — Garmin وWHOOP (كل قيمة: التاريخ | المصدر)');
+  const names={recovery:'استشفاء',sleep_perf:'أداء النوم',sleep_eff:'كفاءة النوم',body_battery:'Body Battery',strain:'جهد (Strain 0–21)',training_status:'حالة التدريب',vo2:'VO2 Max',hrv_w:'HRV',hrv_g:'HRV',rhr_w:'نبض الراحة',rhr_g:'نبض الراحة',resp_w:'معدل التنفس',resp_g:'معدل التنفس',steps_g:'الخطوات (اليوم)',steps_g_last:'الخطوات (آخر يوم كامل)',kcal_g:'السعرات',kcal_w:'السعرات',readiness:'جاهزية Garmin',skin:'حرارة الجلد',spo2_w:'SpO2',spo2_g:'SpO2',stress:'التوتر',load_acute:'الحمل الحاد',load_chronic:'الحمل المزمن',intensity:'دقائق الشدة',active_kcal:'سعرات النشاط',sleep_h:'النوم',need_h:'احتياج النوم',deep_h:'نوم عميق',rem_h:'نوم REM',light_h:'نوم خفيف',awake_h:'يقظة',hrv_status:'حالة HRV',endurance:'Endurance Score'};
+  Object.entries(d.top||{}).forEach(([k,x])=>{if(!x||typeof x!=='object')return;L.push('- '+(names[k]||k)+' ['+k+']: '+U(x.v,x.unit)+' | التاريخ: '+U(x.date)+' | المصدر: '+U(x.src)+(x.note?' | ملاحظة: '+x.note:'')+(k==='vo2'||k==='endurance'||k==='training_status'||k==='readiness'?' | نوع: تقدير الجهاز':''))});
+  if(v.readiness){const r=v.readiness;H('4) الجاهزية والاستشفاء (حكم آلي بقواعد الفريق) — '+r.date);
+    L.push('المستوى: '+r.level+' · التوصية: '+r.recommendation);(r.reasons||[]).forEach(x=>L.push('- سبب: '+x));
+    (r.items||[]).forEach(i=>L.push('- '+i.name+': '+U(i.value,i.unit)+' | التاريخ: '+U(i.date)+' | المصدر: '+U(i.src)+' | الحالة: '+(i.status||'—')+' | '+(i.type||'')+(i.why?' | '+i.why:'')));
+    if(r.alerts&&r.alerts.length)F(r.alerts,'تنبيهات').forEach(x=>L.push(x));}
+  if(v.load){const l=v.load;H('5) الحمل التدريبي (Garmin load) — مجموع 7 أيام/28 يوماً');
+    L.push('مجموع 7 أيام: '+U(l.sum7)+' · مجموع 28 يوماً: '+U(l.sum28)+' · حاد: '+U(l.acute)+' · مزمن: '+U(l.chronic)+' · ACWR: '+U(l.acwr)+' · المصدر: Garmin (محسوب)');
+    if(l.flags&&l.flags.length)L.push('أعلام: '+l.flags.join(' | '));L.push('تنبيه: '+U(l.caveat))}
+
+  const acts=[...(d.acts||[])].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  H('6) كل التمارين ('+acts.length+' مدموجة Garmin+WHOOP، + '+((d.whoop_only||[]).length)+' WHOOP فقط) — الأحدث أولاً');
+  acts.forEach(a=>{
+    const src=a.merge&&a.merge.merged?'Garmin + WHOOP (مدموج؛ المسافة والنبض من Garmin)':'Garmin';
+    const z=(a.zones||[]).map(x=>'Z'+x.z+' '+x.s+' s').join(' · ');
+    L.push('- '+a.date+' '+t12(a.time)+' | '+(a.type==='running'?'جري':a.type==='walking'?'مشي':a.type)+' | المصدر: '+src+' | GPS: '+(a.gps?'نعم':'لا (تقدير الساعة)')+
+      ' | المسافة: '+U(a.km,'km')+' | المدة: '+durS(a.dur_s)+' | مدة الحركة: '+U(a.mov_s,'s')+' | الإيقاع: '+(a.pace!=null?paceM(a.pace):a.pace_nogps!=null?paceM(a.pace_nogps)+' (بلا GPS)':'غير متوفر')+
+      ' | السرعة: '+U(a.kmh,'km/h')+' | متوسط النبض: '+U(a.avg_hr,'bpm')+' | أعلى نبض: '+U(a.max_hr,'bpm')+' | السعرات: '+U(a.kcal,'kcal')+' | الخطوات: '+U(a.steps)+
+      (a.cad!=null?' | الكادنس: '+a.cad+' spm':'')+(a.aero_te!=null?' | أثر هوائي (Garmin، تقدير): '+a.aero_te:'')+(a.anaero_te!=null?' | أثر لاهوائي: '+a.anaero_te:'')+(a.load!=null?' | حمل: '+a.load:'')+(a.elev_gain!=null?' | صعود: '+a.elev_gain+' m':'')+
+      (z?' | زمن مناطق النبض: '+z:'')+(a.over_cap_s!=null?' | وقت فوق سقف النبض: '+a.over_cap_s+' s':'')+(a.score!=null?' | تقييم الحصة: '+a.score+'/100':'')+(a.run_segments?' | مقاطع جري: '+a.run_segments:''));
+  });
+  (d.whoop_only||[]).forEach(a=>L.push('- '+a.date+' '+t12(a.time)+' | '+a.sport+' | المصدر: WHOOP فقط | المدة: '+durS(a.dur_s)+' | Strain: '+U(a.strain)+' | متوسط النبض: '+U(a.avg,'bpm')+' | أعلى نبض: '+U(a.max,'bpm')));
+  (d.manual_only||[]).forEach(a=>L.push('- (يدوي) '+JSON.stringify(a)));
+
+  const dl=d.daily||[];
+  H('7) المقاييس اليومية ('+dl.length+' يوماً) — WHOOP: استشفاء %، أداء النوم %، نبض راحة bpm، HRV ms، Strain، سعرات kcal، نوم h · Garmin: نبض راحة bpm، خطوات، سعرات kcal');
+  [...dl].reverse().forEach(x=>L.push('- '+x.k+' | WHOOP: استشفاء '+U(x.rec,'%')+'، أداء النوم '+U(x.sleep,'%')+'، نبض راحة '+U(x.rhr_w,'bpm')+'، HRV '+U(x.hrv_w,'ms')+'، Strain '+U(x.strain)+'، سعرات '+U(x.kcal_w,'kcal')+'، نوم '+U(x.sleep_h,'h')+' | Garmin: نبض راحة '+U(x.rhr_g,'bpm')+'، خطوات '+U(x.steps)+'، سعرات '+U(x.kcal,'kcal')+' | تمارين اليوم (محسوب): '+U(x.sessions)+' حصة، '+U(x.minutes,'min')+'، '+U(x.km,'km')));
+  const wk=d.weeks||[];
+  H('8) المتوسطات الأسبوعية ('+wk.length+' أسبوعاً، تبدأ الإثنين؛ محسوبة من القيم اليومية)');
+  [...wk].reverse().forEach(x=>L.push('- أسبوع '+x.k+' | حصص '+U(x.sessions)+' | '+U(x.minutes,'min')+' | '+U(x.km,'km')+' | استشفاء WHOOP '+U(x.rec,'%')+' | نبض راحة WHOOP '+U(x.rhr_w,'bpm')+' / Garmin '+U(x.rhr_g,'bpm')+' | HRV '+U(x.hrv_w,'ms')+' | نوم '+U(x.sleep_h,'h')+' | Strain '+U(x.strain)+' | خطوات '+U(x.steps)+' | أيام ببيانات '+U(x.n_days)));
+  if(v.week_compare){const w=v.week_compare;H('9) مقارنة الأسبوع الحالي بالسابق ('+(w.this_week&&w.this_week.start)+' → '+(w.this_week&&w.this_week.end)+' مقابل '+(w.last_week&&w.last_week.start)+' → '+(w.last_week&&w.last_week.end)+')');
+    L.push('الأسبوع الحالي '+(w.this_week&&w.this_week.final?'مكتمل':'غير مكتمل بعد')+' (المقارنة جزئية).');
+    (w.rows||[]).forEach(r=>L.push('- '+r.label+' ('+r.source+'، '+r.type+'): هذا الأسبوع '+U(r.this_week,r.unit)+' | السابق '+U(r.last_week,r.unit)+' | الفرق '+U(r.delta,r.unit)))}
+  const bd=d.body||[];
+  H('10) تكوين الجسم — Withings Body Scan عبر Guava Health ('+bd.length+' قياساً). الوزن مقاس؛ الدهون/العضل/الماء/العظم/الحشوي تقديرات الميزان (BIA)');
+  [...bd].reverse().forEach(x=>L.push('- '+x.date+' | الوزن '+U(x.weight,'kg')+' | الدهون '+U(x.fat_pct,'%')+' ('+U(x.fat_kg,'kg')+') | العضل '+U(x.muscle,'kg')+' | الماء '+U(x.water,'kg')+' | العظم '+U(x.bone,'kg')+' | كتلة بلا دهون '+U(x.ffm,'kg')+' | الدهون الحشوية '+U(x.visceral)+' | العمر الوعائي '+U(x.vascular_age)));
+  const last=bd[bd.length-1];if(last&&last.other)F(last.other,'تفاصيل إضافية من الميزان ('+last.date+')').forEach(x=>L.push(x));
+  if(v.body){const b=v.body;if(b.trends)F(b.trends,'اتجاه الجسم').forEach(x=>L.push(x));
+    ['muscle_alert','outliers','note','nutrition'].forEach(k=>{if(b[k]!=null)F(b[k],'جسم.'+k).forEach(x=>L.push(x))})}
+
+  const rd=v.radar||{};
+  H('11) رادار اللياقة (درجات من 100؛ الثابت: نفس الصيغة كل أسبوع) — الأسبوع الحالي: '+((rd.now&&rd.now.start)||'')+' → '+((rd.now&&rd.now.end)||''));
+  const axes=o=>(o&&o.axes||[]).forEach(a=>L.push('- '+a.label+' ['+a.key+']: '+(a.v==null?'البيانات غير متوفرة':a.v+' / 100')+' | تاريخ القراءة: '+U(a.date)+' | المصدر: '+U(a.src)+' | طريقة الحساب: '+U(a.formula)));
+  axes(rd.now);
+  if(rd.prev&&rd.prev.axes){L.push('— الأسبوع السابق ('+rd.prev.start+' → '+rd.prev.end+'):');axes(rd.prev)}
+  Object.keys(rd).filter(k=>!['now','prev'].includes(k)).forEach(k=>F(rd[k],'رادار.'+k).forEach(x=>L.push(x)));
+  if(d.radar&&d.radar.now&&d.radar.now!==rd.now)L.push('(نسخة الرادار القديمة في dashboard.radar.now موجودة أيضاً)');
+
+  const t=v.test3200;
+  if(t){H('12) اختبار 3200 م (الموعد: '+(t.cfg&&t.cfg.date_label)+')');
+    F(t.cfg,'إعداد').forEach(x=>L.push(x));
+    L.push('التجارب المسجّلة ('+(t.trials||[]).length+'):');
+    (t.trials||[]).forEach((x,i)=>{L.push('- تجربة '+(i+1)+' | '+x.date+' | '+x.src+' | '+x.type+' | المسافة '+U(x.distance_m,'m')+' | الزمن '+mmss(x.time_s)+' | متواصل: '+(x.continuous?'نعم':'لا')+' | الصيغة: '+U(x.format)+' | السرعة '+U(x.kmh,'km/h')+' | الإيقاع '+(x.pace_s_km?mmss(x.pace_s_km)+' min/km':'غير متوفر')+' | فوق 160: '+U(x.over160,'s')+' | فوق 170: '+U(x.over170,'s')+' | مشي إجمالي '+U(x.total_walk_s,'s'));
+      (x.splits_400||[]).forEach(sp=>L.push('    · '+sp.m+' m: '+mmss(sp.s)+' | متوسط النبض '+U(sp.avg_hr,'bpm')))});
+    Object.keys(t).filter(k=>!['cfg','trials'].includes(k)).forEach(k=>F(t[k],k).forEach(x=>L.push(x)))}
+
+  const p=v.plan;
+  if(p){H('13) خطة التدريب (المدرب + اعتماد الطبيب الآلي) — '+p.version+' · '+(p.period&&p.period.from)+' → '+(p.period&&p.period.to));
+    F({status:p.status,targets:p.targets,run_rules:p.run_rules,hr_caps:p.hr_caps,hr_caps_rule:p.hr_caps_rule,session_success:p.session_success,morning_conditions:p.morning_conditions,counts:p.counts,edits:p.edits,peak_gate:p.peak_gate},'خطة').forEach(x=>L.push(x));
+    L.push('أيام الخطة:');(p.days||[]).forEach(x=>L.push('- '+x.date+' ('+x.dow+') | '+x.kind+' | '+x.title+' | الحالة: '+U(x.status)+(x.goal?' | الهدف: '+x.goal:'')+(x.success?' | نجاح الحصة: '+(x.success.ok?'نعم':'لا')+' | فوق 160: '+U(x.success.over160_s,'s')+' | فوق 170: '+U(x.success.over170_s,'s'):'')))}
+  if(v.zones){H('14) مناطق النبض (bpm) وقواعد السقف');(v.zones.current||[]).forEach(z=>L.push('- Z'+z.z+': '+U(z.low)+(z.high!=null?'–'+z.high:'+')+' bpm'));if(v.zones.current_from)L.push('سارية من: '+v.zones.current_from);if(v.zones.caps_now)F(v.zones.caps_now,'سقوف النبض الحالية').forEach(x=>L.push(x));if(v.zones.note)L.push('ملاحظة: '+v.zones.note)}
+  if(v.peak_review&&v.peak_review.length){H('15) مراجعة ذروات النبض');v.peak_review.forEach(x=>L.push('- '+x.date+' '+t12(x.time)+' | أعلى نبض '+U(x.max_hr,'bpm')+' | فوق 170: '+U(x.over170_s,'s')+' (أطول متواصل '+U(x.longest_over170_s,'s')+') | Garmin'+(x.verdict?' | '+x.verdict:'')))}
+  if(v.progress&&v.progress.windows){H('16) مقارنات التحسّن حسب النافذة الزمنية');v.progress.windows.forEach(w=>{L.push('— '+w.label+' '+w.desc);(w.rows||[]).forEach(r=>L.push('- '+r.name+' ('+r.src+'، '+r.type+'): قبل '+U(r.a,r.unit)+' (n='+r.na+') → بعد '+U(r.b,r.unit)+' (n='+r.nb+') | تغيّر '+U(r.pct,'%')))})}
+  if(v.sync){H('17) حداثة المصادر (آخر مزامنة)');v.sync.forEach(x=>L.push('- '+x.device+': آخر مزامنة '+x.last_sync+' | آخر بيانات: '+U(x.latest_data)+(x.latest&&x.latest.text?' | '+x.latest.text:'')))}
+  H('الخاتمة');L.push(v.disclaimer||'');L.push(v.footer||'راجعته أدوات مساعدة آلية؛ لم يراجعه طبيب مرخّص');
+  return L.join('\n');
+};
+const copyText=async txt=>{
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);return true}}catch{}
+  const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,txt.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok;
+};
+const mkBtn=()=>{
+  const nb=$('.nb');if(!nb||$('#copyAllAI'))return;
+  const b=document.createElement('button');b.id='copyAllAI';b.type='button';b.setAttribute('aria-label','نسخ كل البيانات للذكاء الاصطناعي');
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cpL">نسخ كل البيانات للذكاء الاصطناعي</span><span class="cpS">نسخ البيانات<br>للذكاء</span>';
+  b.onclick=async()=>{
+    let txt;try{txt=window.nabdExportText()}catch(e){toast('تعذّر تجهيز البيانات: '+e.message);return}
+    window.__nabdLastExport=txt;
+    const ok=await copyText(txt);
+    toast(ok?'تم النسخ · '+txt.length.toLocaleString('en-US')+' حرف — الصقه في Gemini أو ChatGPT':'تعذّر النسخ التلقائي — جرّب مرة ثانية');
+  };
+  nb.appendChild(b); // last child of the RTL header row = physical left edge
+};
+mkBtn();
+})();
